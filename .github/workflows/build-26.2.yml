@@ -32,6 +32,13 @@ jobs:
       - name: Install packaging dependency
         working-directory: source
         run: npm ci
+      - name: Restore sound pack from original 26.2 HTML
+        run: |
+          curl --fail --location --retry 3 --output original-26.2.html \
+            https://raw.githubusercontent.com/koolaidguyhey/26.2isaura/5b4089299aac0fed16286ed5086b73e7ac4ea8a1/index.html
+          echo 'cc7fba1571ba5cc63112790ae38f83709e1ea49eba6249c433b8b42e0c88cc1a  original-26.2.html' | sha256sum --check
+          node scripts/extract-sounds.js original-26.2.html source/target_teavm/build/web/sounds.epk
+          rm original-26.2.html
       - name: Build standalone HTML
         working-directory: source
         run: |
