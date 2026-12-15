@@ -17,6 +17,19 @@ Play: https://thecookinguy.github.io/project-stellar-bloom/
   reproduce its customizations.
 - OneClient features and Chromebook performance tuning are still future work.
 
+## Featured server
+
+The Multiplayer screen includes two UnlimitedSMP entries:
+
+- **UnlimitedSMP (Relay):** `Unlimitedsmp.dedyn.io` through the client's
+  configured Minecraft relay.
+- **UnlimitedSMP (WSS):** `wss://dol8uzq3t49zd.cloudfront.net/` as a direct
+  EaglerX WebSocket connection.
+
+The normal host resolves and accepts TCP connections on port 25565. The WSS
+endpoint accepts a WebSocket handshake. Joining the game still needs an
+in-client check.
+
 ## Source pin
 
 Upstream: https://github.com/kingjoeishere/Eaglercraft-26.2-Workspace

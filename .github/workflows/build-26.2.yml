@@ -34,6 +34,8 @@ jobs:
         run: npm ci
       - name: Fix optional music packaging check
         run: git -C source apply ../patches/optional-music.patch
+      - name: Add featured server support
+        run: node scripts/patch-featured-servers.js source/game/src/main/java/net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen.java
       - name: Restore sound pack from original 26.2 HTML
         run: |
           curl --fail --location --retry 3 --output original-26.2.html \

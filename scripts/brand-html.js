@@ -30,6 +30,10 @@ replaceOnce(
   '<div id="mojang_stage"',
   '<div style="font:700 18px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5c327d;margin:12px 0 8px">Project Stellar Bloom</div>\n\t\t\t\t<div id="mojang_stage"'
 );
+replaceOnce(
+  'window.eaglercraftXOpts = {\n\t\t\tcontainer: "game_frame",',
+  'window.eaglercraftXOpts = {\n\t\t\tservers: [\n\t\t\t\t{ name: "UnlimitedSMP (Relay)", addr: "Unlimitedsmp.dedyn.io" },\n\t\t\t\t{ name: "UnlimitedSMP (WSS)", addr: "wss://dol8uzq3t49zd.cloudfront.net/" }\n\t\t\t],\n\t\t\tcontainer: "game_frame",'
+);
 
 fs.writeFileSync(file, html);
 console.log(`Branded ${file}`);
