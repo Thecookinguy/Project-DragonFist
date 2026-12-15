@@ -1,0 +1,47 @@
+name: Deploy 26.2 HTML to Pages
+
+on:
+  workflow_run:
+    workflows: [Build Eaglercraft 26.2 HTML]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      build_run_id:
+        description: Successful build workflow run ID
+        required: true
+
+permissions:
+  actions: read
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download successful HTML build
+        uses: actions/download-artifact@v5
+        with:
+          name: eaglercraft-26.2-chromebook-baseline
+          run-id: ${{ github.event_name == 'workflow_dispatch' && inputs.build_run_id || github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          path: downloaded
+      - name: Prepare website
+        run: |
+          mkdir site
+          cp downloaded/eaglercraft-26.2-chromebook-baseline.html site/index.html
+          cp downloaded/SHA256SUMS site/SHA256SUMS
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
