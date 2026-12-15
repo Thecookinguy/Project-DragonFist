@@ -1,0 +1,33 @@
+name: Deploy original 26.2 HTML reference
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download verified original HTML
+        run: |
+          mkdir site
+          curl --fail --location --retry 3 --output site/index.html \
+            https://raw.githubusercontent.com/koolaidguyhey/26.2isaura/5b4089299aac0fed16286ed5086b73e7ac4ea8a1/index.html
+          echo 'cc7fba1571ba5cc63112790ae38f83709e1ea49eba6249c433b8b42e0c88cc1a  site/index.html' | sha256sum --check
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
