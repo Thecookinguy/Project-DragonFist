@@ -13,8 +13,8 @@ jobs:
         run: |
           available_kib=$(awk '/MemTotal:/ {print $2}' /proc/meminfo)
           echo "Runner RAM: $((available_kib / 1024)) MiB"
-          if [ "$available_kib" -lt 15728640 ]; then
-            echo "This precise linker needs a runner with at least 15 GiB of RAM." >&2
+          if [ "$available_kib" -lt 14680064 ]; then
+            echo "This precise linker needs a runner with at least 14 GiB of RAM." >&2
             exit 1
           fi
       - uses: actions/setup-java@v4
