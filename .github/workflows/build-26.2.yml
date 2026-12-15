@@ -49,6 +49,7 @@ jobs:
       - name: Record checksum
         run: sha256sum build/eaglercraft-26.2-chromebook-baseline.html | tee build/SHA256SUMS
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: eaglercraft-26.2-chromebook-baseline
           path: |
