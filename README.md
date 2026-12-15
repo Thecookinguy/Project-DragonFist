@@ -1,17 +1,21 @@
 # Eaglercraft 26.2 Chromebook client
 
 This repository tracks work toward a playable Eaglercraft 26.2 browser client
-for Chromebooks with 4 GiB of RAM. It pins the source workspace used for the
-first build checks, records the Aura reference build, and will hold our client
-patches and build automation.
+for Chromebooks with 4 GiB of RAM. It pins the source workspace, records the
+Aura reference build, and holds our build automation and patches.
+
+Play: https://thecookinguy.github.io/eaglercraft-26.2-chromebook-client/
 
 ## Current status
 
 - The pinned 26.2 Java source compiled successfully with Temurin 25.0.5.1.
 - Its asset task packed 19,509 files and verified the pack by round trip.
-- A fresh WebAssembly and HTML build has not completed yet.
+- A fresh WebAssembly and 89.6 MB standalone HTML build completed successfully.
+- GitHub Pages serves that build as `index.html`; its SHA-256 matches the
+  published `SHA256SUMS` file.
 - The Aura HTML is a separate compiled build; this project does not claim to
   reproduce its customizations.
+- OneClient features and Chromebook performance tuning are still future work.
 
 ## Source pin
 
@@ -32,6 +36,5 @@ The HTML matches that repository's `index.html` byte for byte.
 
 ## Next milestone
 
-Produce a reproducible 26.2 HTML from the pinned source, then measure startup,
-frame rate, memory, and stability on a real 4 GiB Chromebook. Add performance
-changes only after that baseline is recorded.
+Measure startup, frame rate, memory, and stability on a real 4 GiB Chromebook.
+Then add the requested OneClient features and targeted performance changes.
