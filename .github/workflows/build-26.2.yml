@@ -32,6 +32,8 @@ jobs:
       - name: Install packaging dependency
         working-directory: source
         run: npm ci
+      - name: Fix optional music packaging check
+        run: git -C source apply ../patches/optional-music.patch
       - name: Restore sound pack from original 26.2 HTML
         run: |
           curl --fail --location --retry 3 --output original-26.2.html \

@@ -1,0 +1,11 @@
+diff --git a/wasm-toolchain/build-single-html.js b/wasm-toolchain/build-single-html.js
+--- a/wasm-toolchain/build-single-html.js
++++ b/wasm-toolchain/build-single-html.js
+@@ -342,6 +342,6 @@ const serverWasm = read("server-worker.wasm");
+ const assets = read("assets.epk");
+ const sounds = read("sounds.epk");
+-if (!fs.existsSync(musicSource)) {
++if (withMusic && !fs.existsSync(musicSource)) {
+   fail(`missing music EPK at ${musicSource}; build the regular TeaVM web assets first`);
+ }
+ const music = withMusic ? fs.readFileSync(musicSource) : null;
