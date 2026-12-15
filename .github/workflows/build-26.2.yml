@@ -1,4 +1,4 @@
-name: Build Eaglercraft 26.2 HTML
+name: Build Project Stellar Bloom 26.2 HTML
 
 on:
   workflow_dispatch:

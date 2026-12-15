@@ -1,18 +1,18 @@
-# Eaglercraft 26.2 Chromebook client
+# Project Stellar Bloom
 
-This repository tracks work toward a playable Eaglercraft 26.2 browser client
+Project Stellar Bloom tracks work toward a playable 26.2 browser client
 for Chromebooks with 4 GiB of RAM. It pins the source workspace, records the
 Aura reference build, and holds our build automation and patches.
 
-Play: https://thecookinguy.github.io/eaglercraft-26.2-chromebook-client/
+Play: https://thecookinguy.github.io/project-stellar-bloom/
 
 ## Current status
 
 - The pinned 26.2 Java source compiled successfully with Temurin 25.0.5.1.
 - Its asset task packed 19,509 files and verified the pack by round trip.
 - A fresh WebAssembly and 89.6 MB standalone HTML build completed successfully.
-- GitHub Pages serves that build as `index.html`; its SHA-256 matches the
-  published `SHA256SUMS` file.
+- GitHub Pages serves that build as a branded `index.html`; its SHA-256 matches
+  the published `SHA256SUMS` file.
 - The Aura HTML is a separate compiled build; this project does not claim to
   reproduce its customizations.
 - OneClient features and Chromebook performance tuning are still future work.

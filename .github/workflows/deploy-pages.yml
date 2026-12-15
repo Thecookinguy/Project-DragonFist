@@ -2,7 +2,7 @@ name: Deploy 26.2 HTML to Pages
 
 on:
   workflow_run:
-    workflows: [Build Eaglercraft 26.2 HTML]
+    workflows: [Build Project Stellar Bloom 26.2 HTML]
     types: [completed]
   workflow_dispatch:
     inputs:
@@ -31,6 +31,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
       - name: Download successful HTML build
         uses: actions/download-artifact@v5
         with:
@@ -42,7 +43,8 @@ jobs:
         run: |
           mkdir site
           cp downloaded/eaglercraft-26.2-chromebook-baseline.html site/index.html
-          cp downloaded/SHA256SUMS site/SHA256SUMS
+          node scripts/brand-html.js site/index.html
+          sha256sum site/index.html > site/SHA256SUMS
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
