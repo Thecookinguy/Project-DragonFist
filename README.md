@@ -15,7 +15,8 @@ Play: https://thecookinguy.github.io/project-stellar-bloom/
   the published `SHA256SUMS` file.
 - The Aura HTML is a separate compiled build; this project does not claim to
   reproduce its customizations.
-- OneClient features and Chromebook performance tuning are still future work.
+- OneClient feature porting and further Chromebook performance tuning are still future work.
+- The browser canvas is capped at 1280×720 backing pixels to reduce GPU work on large and high density screens. Add `?fullresolution` to the site URL to compare with the original full resolution renderer. This change does not guarantee a particular FPS on every device.
 
 ## Featured server
 
