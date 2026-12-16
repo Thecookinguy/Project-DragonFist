@@ -14,9 +14,9 @@ function replaceOnce(before, after) {
   source = source.slice(0, first) + after + source.slice(first + before.length);
 }
 
-replaceOnce("int viewDistance = eaglerWeb ? 4 : 8;", "int viewDistance = eaglerWeb ? 3 : 8;");
+replaceOnce("int viewDistance = eaglerWeb ? 4 : 8;", "int viewDistance = eaglerWeb ? 2 : 8;");
 replaceOnce("set(screen, minecraft.options.simulationDistance(), eaglerWeb ? 4 : 6);",
-  "set(screen, minecraft.options.simulationDistance(), eaglerWeb ? 3 : 6);");
+  "set(screen, minecraft.options.simulationDistance(), eaglerWeb ? 2 : 6);");
 replaceOnce("set(screen, minecraft.options.cloudStatus(), CloudStatus.FAST);",
   "set(screen, minecraft.options.cloudStatus(), eaglerWeb ? CloudStatus.OFF : CloudStatus.FAST);");
 replaceOnce("set(screen, minecraft.options.mipmapLevels(), 2);",
