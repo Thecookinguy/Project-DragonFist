@@ -17,6 +17,7 @@ Play: https://thecookinguy.github.io/project-stellar-bloom/
   reproduce its customizations.
 - OneClient feature porting and further Chromebook performance tuning are still future work.
 - The browser canvas is capped at 960×540 backing pixels by default. Add `?ultralite` for a 640×360 cap, or `?fullresolution` to compare with the original full resolution renderer. The web FAST preset uses a 3 chunk view and simulation distance, turns clouds off, and lowers mipmaps. You can raise graphics settings in Options. No fixed FPS is guaranteed across devices.
+- On December 15, 2026, a Chromium in-app browser test on the deployed build reached 60 FPS while moving in the UnlimitedSMP WSS lobby after initial chunk loading. The same test saw a short loading spike. This is one environment and one scene; Chrome on the user's PC and a 4 GiB Chromebook have not yet been measured on this build.
 
 ## Featured server
 
@@ -28,8 +29,9 @@ The Multiplayer screen includes two UnlimitedSMP entries:
   EaglerX WebSocket connection.
 
 The normal host resolves and accepts TCP connections on port 25565. The WSS
-endpoint accepts a WebSocket handshake. Joining the game still needs an
-in-client check.
+endpoint accepts a WebSocket handshake. The WSS entry was joined in the
+deployed client for a short performance test; longer session stability remains
+unverified.
 
 ## Source pin
 
