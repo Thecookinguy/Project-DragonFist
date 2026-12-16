@@ -12,8 +12,13 @@ if (!inputFile || !runtimeFile) {
 // The CSS canvas remains full size; only its backing resolution is capped.
 const cappedRatio = "var d=win.devicePixelRatio||1;" +
   "if(/[?&]fullresolution(?:[=&]|$)/.test(win.location.search))return d;" +
-  "var lite=/[?&]ultralite(?:[=&]|$)/.test(win.location.search);" +
-  "var mw=lite?640:960,mh=lite?360:540;" +
+  "var q=win.location.search;" +
+  "var ultra=/[?&]ultralite(?:[=&]|$)/.test(q);" +
+  "var lite=/[?&]lite(?:[=&]|$)/.test(q);" +
+  "var balanced=/[?&]balanced(?:[=&]|$)/.test(q);" +
+  "var lowmem=typeof win.navigator.deviceMemory==='number'&&win.navigator.deviceMemory<=4;" +
+  "var mw=ultra?640:(lite||lowmem&&!balanced)?960:balanced?1280:1920;" +
+  "var mh=ultra?360:(lite||lowmem&&!balanced)?540:balanced?720:1080;" +
   "var p=win.document.getElementById('game_frame');" +
   "var w=(p&&p.clientWidth)||win.innerWidth||mw;" +
   "var h=(p&&p.clientHeight)||win.innerHeight||mh;" +
@@ -35,4 +40,4 @@ replaceOnce(runtimeFile,
   '@JSBody(params = { "win" }, script = "return win.devicePixelRatio || 1.0;")',
   `@JSBody(params = { "win" }, script = "${cappedRatio}")`);
 
-console.log("Capped browser canvas backing resolution at 960x540 (640x360 with ?ultralite)");
+console.log("Adaptive browser canvas cap: 1920x1080, or 960x540 on <=4 GiB devices");
