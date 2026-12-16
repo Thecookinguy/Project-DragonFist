@@ -16,7 +16,7 @@ Play: https://thecookinguy.github.io/project-stellar-bloom/
 - The Aura HTML is a separate compiled build; this project does not claim to
   reproduce its customizations.
 - OneClient feature porting and further Chromebook performance tuning are still future work.
-- The browser canvas is capped at 1280×720 backing pixels to reduce GPU work on large and high density screens. Add `?fullresolution` to the site URL to compare with the original full resolution renderer. This change does not guarantee a particular FPS on every device.
+- The browser canvas is capped at 960×540 backing pixels by default. Add `?ultralite` for a 640×360 cap, or `?fullresolution` to compare with the original full resolution renderer. The web FAST preset uses a 3 chunk view and simulation distance, turns clouds off, and lowers mipmaps. You can raise graphics settings in Options. No fixed FPS is guaranteed across devices.
 
 ## Featured server
 

@@ -12,10 +12,12 @@ if (!inputFile || !runtimeFile) {
 // The CSS canvas remains full size; only its backing resolution is capped.
 const cappedRatio = "var d=win.devicePixelRatio||1;" +
   "if(/[?&]fullresolution(?:[=&]|$)/.test(win.location.search))return d;" +
+  "var lite=/[?&]ultralite(?:[=&]|$)/.test(win.location.search);" +
+  "var mw=lite?640:960,mh=lite?360:540;" +
   "var p=win.document.getElementById('game_frame');" +
-  "var w=(p&&p.clientWidth)||win.innerWidth||1280;" +
-  "var h=(p&&p.clientHeight)||win.innerHeight||720;" +
-  "return Math.max(0.1,Math.min(d,1280/w,720/h));";
+  "var w=(p&&p.clientWidth)||win.innerWidth||mw;" +
+  "var h=(p&&p.clientHeight)||win.innerHeight||mh;" +
+  "return Math.max(0.1,Math.min(d,mw/w,mh/h));";
 
 function replaceOnce(file, oldText, newText) {
   const source = fs.readFileSync(file, "utf8");
@@ -33,4 +35,4 @@ replaceOnce(runtimeFile,
   '@JSBody(params = { "win" }, script = "return win.devicePixelRatio || 1.0;")',
   `@JSBody(params = { "win" }, script = "${cappedRatio}")`);
 
-console.log("Capped browser canvas backing resolution at 1280x720");
+console.log("Capped browser canvas backing resolution at 960x540 (640x360 with ?ultralite)");

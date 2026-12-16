@@ -38,6 +38,8 @@ jobs:
         run: node scripts/patch-featured-servers.js source/game/src/main/java/net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen.java
       - name: Cap default canvas resolution for lower GPU cost
         run: node scripts/patch-render-resolution.js source/platform-teavm/src/main/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java source/platform-teavm/src/main/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformRuntime.java
+      - name: Apply lightweight web graphics defaults
+        run: node scripts/patch-fast-graphics.js source/game/src/main/java/net/minecraft/client/GraphicsPreset.java
       - name: Restore sound pack from original 26.2 HTML
         run: |
           curl --fail --location --retry 3 --output original-26.2.html \
