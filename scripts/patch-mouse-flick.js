@@ -19,8 +19,8 @@ replaceOnce(`}else {
 						mouseDX += evt.getMovementX();
 						mouseDY += -evt.getMovementY();
 					}`, `}else {
-						int dx = evt.getMovementX();
-						int dy = evt.getMovementY();
+						double dx = evt.getMovementX();
+						double dy = evt.getMovementY();
 						// Chrome may emit a synthetic jump when Pointer Lock starts or the
 						// browser cursor is recentered. Ignore that edge and isolated outliers.
 						int limitX = Math.min(240, Math.max(96, canvas.getClientWidth() / 3));
