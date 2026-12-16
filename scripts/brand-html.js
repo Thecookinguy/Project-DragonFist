@@ -9,7 +9,7 @@ if (!file) {
   process.exit(2);
 }
 
-let html = fs.readFileSync(file, "utf8");
+let html = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
 function replaceOnce(before, after) {
   const first = html.indexOf(before);
   if (first < 0 || html.indexOf(before, first + before.length) >= 0) {
@@ -28,8 +28,11 @@ replaceOnce("Loading Eaglercraft 26.2 runtime…", "Loading Project Stellar Bloo
 replaceOnce("Eaglercraft requires landscape mode on phones.", "Project Stellar Bloom works best in landscape mode.");
 replaceOnce(
   '<div id="mojang_stage"',
-  '<div style="font:700 18px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5c327d;margin:12px 0 8px">Project Stellar Bloom</div>\n\t\t\t\t<div id="mojang_stage"'
+  '<div id="stellar-boot"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><path d="M26 2 31 21 50 26 31 31 26 50 21 31 2 26 21 21Z" fill="#CDA7FF"/><circle cx="26" cy="26" r="5" fill="#FFF3CA"/></svg><div class="wordmark">STELLAR BLOOM</div><div class="tagline">LAUNCH LIGHT. PLAY BIG.</div><div class="boot-rule"></div></div>\n\t\t\t\t<div id="mojang_stage"'
 );
+const bootImage = /<img id="boot_image"[^>]*\/>/g;
+if ((html.match(bootImage) || []).length !== 1) throw new Error("Expected one boot image");
+html = html.replace(bootImage, "");
 replaceOnce(
   'window.eaglercraftXOpts = {\n\t\t\tcontainer: "game_frame",',
   'window.eaglercraftXOpts = {\n\t\t\tservers: [\n\t\t\t\t{ name: "UnlimitedSMP (Relay)", addr: "Unlimitedsmp.dedyn.io" },\n\t\t\t\t{ name: "UnlimitedSMP (WSS)", addr: "wss://dol8uzq3t49zd.cloudfront.net/" }\n\t\t\t],\n\t\t\tcontainer: "game_frame",'
@@ -37,6 +40,14 @@ replaceOnce(
 
 replaceOnce('</body>', `
 <style>
+  #loading_screen:not(.minecraft-stage) { background:#111426 !important;color:#f4efff; }
+  #loading_screen:not(.minecraft-stage) #boot_status { color:#b9a8cf; }
+  #loading_screen.minecraft-stage #stellar-boot { display:none; }
+  #stellar-boot { text-align:center;font-family:system-ui,sans-serif; }
+  #stellar-boot svg { display:block;margin:0 auto 18px; }
+  #stellar-boot .wordmark { font-size:clamp(25px,5vw,46px);font-weight:800;letter-spacing:.12em; }
+  #stellar-boot .tagline { margin-top:9px;font-size:12px;font-weight:600;letter-spacing:.24em;color:#c9b5e1; }
+  #stellar-boot .boot-rule { width:90px;height:2px;margin:26px auto 0;background:#b58bff; }
   #stellar-quality { position:fixed;right:12px;top:12px;z-index:2147483647;color:#fff;font:13px system-ui,sans-serif; }
   #stellar-quality summary { cursor:pointer;list-style:none;padding:7px 10px;border-radius:8px;background:#211733dd;border:1px solid #a878d7; }
   #stellar-quality summary::-webkit-details-marker { display:none; }
