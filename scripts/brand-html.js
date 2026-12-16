@@ -35,5 +35,55 @@ replaceOnce(
   'window.eaglercraftXOpts = {\n\t\t\tservers: [\n\t\t\t\t{ name: "UnlimitedSMP (Relay)", addr: "Unlimitedsmp.dedyn.io" },\n\t\t\t\t{ name: "UnlimitedSMP (WSS)", addr: "wss://dol8uzq3t49zd.cloudfront.net/" }\n\t\t\t],\n\t\t\tcontainer: "game_frame",'
 );
 
+replaceOnce('</body>', `
+<style>
+  #stellar-quality { position:fixed;right:12px;top:12px;z-index:2147483647;color:#fff;font:13px system-ui,sans-serif; }
+  #stellar-quality summary { cursor:pointer;list-style:none;padding:7px 10px;border-radius:8px;background:#211733dd;border:1px solid #a878d7; }
+  #stellar-quality summary::-webkit-details-marker { display:none; }
+  #stellar-quality .panel { margin-top:5px;padding:10px;border-radius:8px;background:#211733f2;border:1px solid #a878d7;box-shadow:0 4px 20px #0009; }
+  #stellar-quality select { display:block;margin-top:6px;min-width:150px;padding:5px;color:#fff;background:#392653;border:1px solid #a878d7;border-radius:5px; }
+</style>
+<details id="stellar-quality">
+  <summary>Display quality</summary>
+  <div class="panel"><label for="stellar-quality-select">Resolution</label>
+    <select id="stellar-quality-select">
+      <option value="auto">Auto</option>
+      <option value="ultralite">Performance · 640×360</option>
+      <option value="lite">Clear · 960×540</option>
+      <option value="balanced">Balanced · 1280×720</option>
+      <option value="fullresolution">Native resolution</option>
+    </select>
+    <small>Changing this reloads the game.</small>
+  </div>
+</details>
+<script>
+(function () {
+  var key = "stellarQuality";
+  var modes = ["ultralite", "lite", "balanced", "fullresolution"];
+  var params = new URLSearchParams(location.search);
+  var mode = modes.find(function (name) { return params.has(name); }) || "auto";
+  try {
+    if (mode === "auto") {
+      var saved = localStorage.getItem(key);
+      if (modes.indexOf(saved) >= 0) {
+        params.set(saved, "1");
+        location.replace(location.pathname + "?" + params.toString() + location.hash);
+        return;
+      }
+    }
+  } catch (e) {}
+  var select = document.getElementById("stellar-quality-select");
+  select.value = mode;
+  select.addEventListener("change", function () {
+    var next = select.value;
+    try { localStorage.setItem(key, next); } catch (e) {}
+    modes.forEach(function (name) { params.delete(name); });
+    if (next !== "auto") params.set(next, "1");
+    location.assign(location.pathname + (params.toString() ? "?" + params.toString() : "") + location.hash);
+  });
+})();
+</script>
+</body>`);
+
 fs.writeFileSync(file, html);
 console.log(`Branded ${file}`);
