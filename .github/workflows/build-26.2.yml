@@ -38,6 +38,8 @@ jobs:
         run: node scripts/patch-featured-servers.js source/game/src/main/java/net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen.java
       - name: Cap default canvas resolution for lower GPU cost
         run: node scripts/patch-render-resolution.js source/platform-teavm/src/main/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java source/platform-teavm/src/main/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformRuntime.java
+      - name: Filter pointer lock mouse jumps
+        run: node scripts/patch-mouse-flick.js source/platform-teavm/src/main/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java
       - name: Apply lightweight web graphics defaults
         run: node scripts/patch-fast-graphics.js source/game/src/main/java/net/minecraft/client/GraphicsPreset.java
       - name: Cache WebGL texture state between model draws
