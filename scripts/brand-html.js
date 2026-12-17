@@ -28,7 +28,7 @@ replaceOnce("Loading Eaglercraft 26.2 runtime…", "Loading Project Stellar Bloo
 replaceOnce("Eaglercraft requires landscape mode on phones.", "Project Stellar Bloom works best in landscape mode.");
 replaceOnce(
   '<div id="mojang_stage"',
-  '<div id="stellar-boot"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><path d="M28 2 21 20 4 26 22 29 25 50 31 30 48 25 30 21Z" fill="#F4F2F8"/><path d="M19 27 31 22 26 29Z" fill="#111426"/></svg><div class="wordmark">STELLAR BLOOM</div><div class="boot-rule"></div></div>\n\t\t\t\t<div id="mojang_stage"'
+  '<div id="stellar-boot"><img width="52" height="52" alt="" src="data:image/png;base64,' + fs.readFileSync(require("node:path").join(__dirname, "../assets/stellar-mark.png")).toString("base64") + '"><div class="wordmark">STELLAR BLOOM</div><div class="boot-rule"></div></div>\n\t\t\t\t<div id="mojang_stage"'
 );
 const bootImage = /<img id="boot_image"[^>]*\/>/g;
 if ((html.match(bootImage) || []).length !== 1) throw new Error("Expected one boot image");
@@ -44,7 +44,7 @@ replaceOnce('</body>', `
   #loading_screen:not(.minecraft-stage) #boot_status { color:#b9a8cf; }
   #loading_screen.minecraft-stage #stellar-boot { display:none; }
   #stellar-boot { text-align:center;font-family:system-ui,sans-serif; }
-  #stellar-boot svg { display:block;margin:0 auto 18px; }
+  #stellar-boot img { display:block;margin:0 auto 18px; }
   #stellar-boot .wordmark { font-size:clamp(25px,5vw,46px);font-weight:800;letter-spacing:.12em; }
   #stellar-boot .boot-rule { width:90px;height:2px;margin:26px auto 0;background:#b58bff; }
   #stellar-quality { position:fixed;right:12px;top:12px;z-index:2147483647;color:#fff;font:13px system-ui,sans-serif; }

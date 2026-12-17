@@ -14,7 +14,7 @@ function patch(path, changes) {
 }
 const hosted = "net.lax1dude.eaglercraft.v1_8.minecraft.EaglerHosted.isActive()";
 patch(titlePath, [
-  ["   private static final Component TITLE = Component.translatable(\"narrator.screen.title\");", "   private static final Component TITLE = Component.translatable(\"narrator.screen.title\");\n   private static final net.minecraft.resources.Identifier STELLAR_LANDSCAPE = net.minecraft.resources.Identifier.withDefaultNamespace(\"textures/gui/title/stellar_landscape.png\");"],
+  ["   private static final Component TITLE = Component.translatable(\"narrator.screen.title\");", "   private static final Component TITLE = Component.translatable(\"narrator.screen.title\");\n   public static final net.minecraft.resources.Identifier STELLAR_MARK = net.minecraft.resources.Identifier.withDefaultNamespace(\"textures/gui/title/stellar_mark.png\");\n   private static final net.minecraft.resources.Identifier STELLAR_LANDSCAPE = net.minecraft.resources.Identifier.withDefaultNamespace(\"textures/gui/title/stellar_landscape.png\");"],
   ["      int topPos = this.height / 4 + 48;", `      boolean stellarHosted = ${hosted};
       int stellarLeft = Math.max(24, this.width / 16);
       int stellarButtonWidth = Math.min(200, Math.max(110, this.width / 2 - stellarLeft - 24));
@@ -47,13 +47,7 @@ patch(titlePath, [
             this.height / 4 + 5, 0xFFCEBDEB);`,
   `         int left = Math.max(24, this.width / 16);
          int markY = Math.max(28, this.height / 8);
-         for (int row = 0; row < 28; row++) {
-            int spread = Math.max(0, 7 - Math.abs(row - 13));
-            int half = 1 + spread * 2;
-            int center = left + 13 + (row < 13 ? -1 : 1);
-            graphics.fill(center - half, markY + row, center + half + 1, markY + row + 1, 0xFFF4F2F8);
-         }
-         graphics.fill(left + 9, markY + 13, left + 17, markY + 15, 0xFF1A1C25);
+         graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, net.minecraft.client.gui.screens.TitleScreen.STELLAR_MARK, left - 2, markY - 4, 0.0F, 0.0F, 36, 36, 128, 128, 128, 128);
          graphics.pose().pushMatrix();
          graphics.pose().translate(left, markY + 36);
          graphics.pose().scale(1.65F, 1.65F);
@@ -76,13 +70,7 @@ patch(multiPath, [
          graphics.fill(0, 0, this.width, this.height, 0xFF171921);
          graphics.fill(0, 44, this.width, 45, 0xFF3B3946);
          graphics.fill(0, this.height - 68, this.width, this.height - 67, 0xFF3B3946);
-         for (int row = 0; row < 28; row++) {
-            int spread = Math.max(0, 7 - Math.abs(row - 13));
-            int half = 1 + spread * 2;
-            int center = 20 + (row < 13 ? -1 : 1);
-            graphics.fill(center - half, 8 + row, center + half + 1, 9 + row, 0xFFF4F2F8);
-         }
-         graphics.fill(16, 21, 24, 23, 0xFF171921);
+         graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, net.minecraft.client.gui.screens.TitleScreen.STELLAR_MARK, 7, 7, 0.0F, 0.0F, 32, 32, 128, 128, 128, 128);
          graphics.text(this.font, "STELLAR BLOOM  /  26.2", 40, 18, 0xFFF4F2F8);
       } else {
          super.extractBackground(graphics, mouseX, mouseY, a);

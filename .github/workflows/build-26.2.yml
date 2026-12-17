@@ -1,6 +1,9 @@
 name: Build Project Stellar Bloom 26.2 HTML
 
 on:
+  push:
+    branches: [main]
+    paths: ['assets/stellar-mark.png']
   workflow_dispatch:
 
 jobs:
@@ -33,7 +36,9 @@ jobs:
         working-directory: source
         run: npm ci
       - name: Add original Stellar Bloom landscape
-        run: cp assets/stellar-landscape.png source/game/src/main/resources/assets/minecraft/textures/gui/title/stellar_landscape.png
+        run: |
+          cp assets/stellar-mark.png source/game/src/main/resources/assets/minecraft/textures/gui/title/stellar_mark.png
+          cp assets/stellar-landscape.png source/game/src/main/resources/assets/minecraft/textures/gui/title/stellar_landscape.png
       - name: Fix optional music packaging check
         run: git -C source apply ../patches/optional-music.patch
       - name: Add featured server support
