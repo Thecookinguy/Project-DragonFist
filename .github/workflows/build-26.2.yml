@@ -3,7 +3,7 @@ name: Build Project Stellar Bloom 26.2 HTML
 on:
   push:
     branches: [main]
-    paths: ['assets/stellar-mark.png']
+    paths: ['assets/**', 'scripts/patch-*.js', 'patches/**']
   workflow_dispatch:
 
 jobs:
@@ -54,7 +54,7 @@ jobs:
       - name: Style the Stellar Bloom title screen
         run: node scripts/patch-stellar-title.js source/game/src/main/java/net/minecraft/client/gui/screens/TitleScreen.java
       - name: Build Stellar Bloom menus
-        run: node scripts/patch-stellar-menus.js source/game/src/main/java/net/minecraft/client/gui/screens/TitleScreen.java source/game/src/main/java/net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen.java source/game/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java source/game/src/main/java/net/minecraft/client/gui/components/Button.java
+        run: node scripts/patch-stellar-menus.js source/game/src/main/java/net/minecraft/client/gui/screens/TitleScreen.java source/game/src/main/java/net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen.java source/game/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java source/game/src/main/java/net/minecraft/client/gui/components/AbstractButton.java
       - name: Cache WebGL texture state between model draws
         run: node scripts/patch-webgl-texture-state.js source/platform-teavm/src/main/java/net/lax1dude/eaglercraft/v1_8/internal/webgl2/WebGL2Texture.java source/platform-teavm/src/main/java/net/lax1dude/eaglercraft/v1_8/internal/webgl2/WebGL2CommandEncoder.java
       - name: Restore sound pack from original 26.2 HTML

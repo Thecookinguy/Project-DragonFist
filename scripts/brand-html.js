@@ -40,21 +40,25 @@ replaceOnce(
 
 replaceOnce('</body>', `
 <style>
-  #loading_screen:not(.minecraft-stage) { background:#111426 !important;color:#f4efff; }
+  #loading_screen:not(.minecraft-stage) { background:#11171c !important;color:#f4efff; }
   #loading_screen:not(.minecraft-stage) #boot_status { color:#b9a8cf; }
   #loading_screen.minecraft-stage #stellar-boot { display:none; }
   #stellar-boot { text-align:center;font-family:system-ui,sans-serif; }
   #stellar-boot img { display:block;margin:0 auto 18px; }
   #stellar-boot .wordmark { font-size:clamp(25px,5vw,46px);font-weight:800;letter-spacing:.12em; }
   #stellar-boot .boot-rule { width:90px;height:2px;margin:26px auto 0;background:#b58bff; }
-  #stellar-quality { position:fixed;right:12px;top:12px;z-index:2147483647;color:#fff;font:13px system-ui,sans-serif; }
-  #stellar-quality summary { cursor:pointer;list-style:none;padding:7px 10px;border-radius:8px;background:#211733dd;border:1px solid #a878d7; }
+  #stellar-quality { position:fixed;right:6px;top:4px;z-index:2147483647;color:#fff;font:13px system-ui,sans-serif; }
+  #stellar-quality summary { cursor:pointer;list-style:none;padding:2px 8px;border-radius:8px;background:#151c22ed;border:1px solid #46535f; }
+  #stellar-quality summary { width:fit-content;margin-left:auto;line-height:15px; }
+  #stellar-quality button { display:block;margin-top:10px;padding:7px 10px;border-radius:6px;background:#222d37;border:1px solid #46535f;color:#d5dbff;cursor:pointer; }
+  #stellar-quality small { display:block;margin-top:6px;color:#b5bfd1; }
+  #stellar-quality :is(button,summary,select):is(:hover,:focus-visible) { border-color:#9986ff;background:#344354; }
   #stellar-quality summary::-webkit-details-marker { display:none; }
-  #stellar-quality .panel { margin-top:5px;padding:10px;border-radius:8px;background:#211733f2;border:1px solid #a878d7;box-shadow:0 4px 20px #0009; }
-  #stellar-quality select { display:block;margin-top:6px;min-width:150px;padding:5px;color:#fff;background:#392653;border:1px solid #a878d7;border-radius:5px; }
+  #stellar-quality .panel { margin-top:5px;padding:10px;border-radius:8px;background:#151c22fa;border:1px solid #46535f;box-shadow:0 4px 20px #0009; }
+  #stellar-quality select { display:block;margin-top:6px;min-width:150px;padding:5px;color:#fff;background:#222d37;border:1px solid #46535f;border-radius:5px; }
 </style>
 <details id="stellar-quality">
-  <summary>Display quality</summary>
+  <summary>Display</summary>
   <div class="panel"><label for="stellar-quality-select">Resolution</label>
     <select id="stellar-quality-select">
       <option value="auto">Auto</option>

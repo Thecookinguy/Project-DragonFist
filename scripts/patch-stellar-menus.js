@@ -2,7 +2,7 @@
 "use strict";
 const fs = require("node:fs");
 const [titlePath, multiPath, listPath, buttonPath] = process.argv.slice(2);
-if (!buttonPath) throw new Error("Usage: patch-stellar-menus.js TitleScreen.java JoinMultiplayerScreen.java ServerSelectionList.java Button.java");
+if (!buttonPath) throw new Error("Usage: patch-stellar-menus.js TitleScreen.java JoinMultiplayerScreen.java ServerSelectionList.java AbstractButton.java");
 function patch(path, changes) {
   let s = fs.readFileSync(path, "utf8").replace(/\r\n/g, "\n");
   for (const [before, after] of changes) {
@@ -18,7 +18,7 @@ patch(titlePath, [
   ["      int topPos = this.height / 4 + 48;", `      boolean stellarHosted = ${hosted};
       int stellarLeft = Math.max(24, this.width / 16);
       int stellarButtonWidth = Math.min(200, Math.max(110, this.width / 2 - stellarLeft - 24));
-      int topPos = stellarHosted ? Math.max(135, this.height / 2 - 4) : this.height / 4 + 48;`],
+      int topPos = stellarHosted ? Math.max(115, this.height / 2 - 4) : this.height / 4 + 48;`],
   ["         profile.setPosition(this.getHorizontalPosition(++currentButton, numberOfButtons, 20), topPos);", "         profile.setPosition(stellarHosted ? stellarLeft + (++currentButton - 1) * 24 : this.getHorizontalPosition(++currentButton, numberOfButtons, 20), topPos);"],
   ["      language.setPosition(this.getHorizontalPosition(++currentButton, numberOfButtons, 20), topPos);", "      language.setPosition(stellarHosted ? stellarLeft + (++currentButton - 1) * 24 : this.getHorizontalPosition(++currentButton, numberOfButtons, 20), topPos);"],
   ["      accessibility.setPosition(this.getHorizontalPosition(++currentButton, numberOfButtons, 20), topPos);", "      accessibility.setPosition(stellarHosted ? stellarLeft + (++currentButton - 1) * 24 : this.getHorizontalPosition(++currentButton, numberOfButtons, 20), topPos);"],
@@ -34,8 +34,8 @@ patch(titlePath, [
          graphics.fill(this.width - 86, this.height - 20, this.width - 18, this.height - 18, 0xFFB58BFF);`,
   `         graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, STELLAR_LANDSCAPE,
             0, 0, 0.0F, 0.0F, this.width, this.height, 1536, 1024, 1536, 1024);
-         graphics.fill(0, 0, this.width / 2, this.height, 0xD9181B25);
-         graphics.fill(this.width / 2, 0, this.width / 2 + 1, this.height, 0xFF34323E);`],
+         graphics.fill(0, 0, this.width / 2, this.height, 0xEB11171C);
+         graphics.fill(this.width / 2, 0, this.width / 2 + 1, this.height, 0xFF303941);`],
   [`         String brand = "STELLAR BLOOM";
          graphics.pose().pushMatrix();
          graphics.pose().translate(this.width / 2.0F, this.height / 4.0F - 21.0F);
@@ -46,7 +46,7 @@ patch(titlePath, [
          graphics.text(this.font, tagline, (this.width - this.font.width(tagline)) / 2,
             this.height / 4 + 5, 0xFFCEBDEB);`,
   `         int left = Math.max(24, this.width / 16);
-         int markY = Math.max(28, this.height / 8);
+         int markY = Math.max(12, this.height / 8 - 12);
          graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, net.minecraft.client.gui.screens.TitleScreen.STELLAR_MARK, left - 2, markY - 4, 0.0F, 0.0F, 36, 36, 128, 128, 128, 128);
          graphics.pose().pushMatrix();
          graphics.pose().translate(left, markY + 36);
@@ -54,24 +54,26 @@ patch(titlePath, [
          graphics.text(this.font, "STELLAR BLOOM", 0, 0, ARGB.white(widgetFade));
          graphics.pose().popMatrix();
          graphics.text(this.font, "26.2", left, markY + 57, 0xFFBBB7C7);
-         graphics.text(this.font, "Play", left, Math.max(110, this.height / 2 - 26), 0xFFF4F2F8);`],
+         graphics.text(this.font, "Play", left, Math.max(99, this.height / 2 - 22), 0xFFF4F2F8);`],
   [`      if (this.splash != null && !this.minecraft.options.hideSplashTexts().get()) {`, `      if (!stellarWeb && this.splash != null && !this.minecraft.options.hideSplashTexts().get()) {`],
-  [`         graphics.text(this.font, "STELLAR BLOOM 26.2", 12, this.height - 20, 0xFFCEBDEB);
-         graphics.text(this.font, "Light enough to launch. Ready to play.", 12, this.height - 10, 0xFFCEBDEB);`,
-   `         graphics.text(this.font, "STELLAR BLOOM 26.2", 12, this.height - 12, 0xFFBBB7C7);`]
+  [`      if (${hosted}) {
+         graphics.text(this.font, "STELLAR BLOOM 26.2", 12, this.height - 20, 0xFFCEBDEB);
+         graphics.text(this.font, "Light enough to launch. Ready to play.", 12, this.height - 10, 0xFFCEBDEB);
+      } else {`, `      if (!stellarWeb) {`]
 ]);
 patch(multiPath, [
   ["private final HeaderAndFooterLayout layout = new HeaderAndFooterLayout(this, 33, 60);", "private final HeaderAndFooterLayout layout = new HeaderAndFooterLayout(this, 46, 68);"],
   ["this.layout.getHeaderHeight(), 36));", "this.layout.getHeaderHeight(), 48));"],
-  ["      this.addRenderableWidget(new RelaySettingsLink(this, true));", "      RelaySettingsLink relayLink = this.addRenderableWidget(new RelaySettingsLink(this, true));\n      if (" + hosted + ") relayLink.setPosition(this.width - 170, 5);"],
+  ["      this.addRenderableWidget(new RelaySettingsLink(this, true));", "      RelaySettingsLink relayLink = this.addRenderableWidget(new RelaySettingsLink(this, true));\n      if (" + hosted + ") relayLink.setPosition(this.width - 170, 26);"],
+  ["this.addRenderableWidget(new IsolatedAppLink(this));", "IsolatedAppLink appLink = this.addRenderableWidget(new IsolatedAppLink(this));\n         if (" + hosted + ") appLink.setPosition(this.width - 89, 26);"],
   ["   @Override\n   public void onClose() {", `   @Override
    public void extractBackground(final net.minecraft.client.gui.GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
       if (${hosted}) {
-         graphics.fill(0, 0, this.width, this.height, 0xFF171921);
-         graphics.fill(0, 44, this.width, 45, 0xFF3B3946);
-         graphics.fill(0, this.height - 68, this.width, this.height - 67, 0xFF3B3946);
+         graphics.fill(0, 0, this.width, this.height, 0xFF11171C);
+         graphics.fill(0, 44, this.width, 45, 0xFF303941);
+         graphics.fill(0, this.height - 68, this.width, this.height - 67, 0xFF303941);
          graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, net.minecraft.client.gui.screens.TitleScreen.STELLAR_MARK, 7, 7, 0.0F, 0.0F, 32, 32, 128, 128, 128, 128);
-         graphics.text(this.font, "STELLAR BLOOM  /  26.2", 40, 18, 0xFFF4F2F8);
+         if (this.width >= 500) graphics.text(this.font, "STELLAR BLOOM", 44, 18, 0xFFD5DBFF);
       } else {
          super.extractBackground(graphics, mouseX, mouseY, a);
       }
@@ -84,7 +86,7 @@ patch(listPath, [
   ["      entriesToAdd.add(this.lanHeader);", "      if (net.lax1dude.eaglercraft.v1_8.EagRuntime.getPlatformType() == net.lax1dude.eaglercraft.v1_8.internal.EnumPlatformType.DESKTOP) entriesToAdd.add(this.lanHeader);"],
   ["      return 305;", "      return " + hosted + " ? Math.min(this.width - 48, 720) : 305;"],
   ["         graphics.text(this.minecraft.font, this.serverData.name, this.getContentX() + 32 + 3, this.getContentY() + 1, -1);", `         if (${hosted}) {
-            int rowColor = ServerSelectionList.this.getSelected() == this ? 0xFF32293F : 0xFF202129;
+            int rowColor = ServerSelectionList.this.getSelected() == this ? 0xFF302E50 : hovered ? 0xFF25303B : 0xFF1A2229;
             graphics.fill(this.getContentX(), this.getContentY() + 2, this.getContentX() + this.getContentWidth(), this.getContentY() + 46, rowColor);
             if (ServerSelectionList.this.getSelected() == this) graphics.fill(this.getContentX(), this.getContentY() + 2, this.getContentX() + 2, this.getContentY() + 46, 0xFFB58BFF);
             graphics.text(this.minecraft.font, this.serverData.name, this.getContentX() + 42, this.getContentY() + 8, -1);
@@ -107,19 +109,25 @@ patch(listPath, [
   ["         this.extractIcon(graphics, this.getContentX(), this.getContentY(), this.icon.textureLocation());", "         this.extractIcon(graphics, this.getContentX() + 4, this.getContentY() + 6, this.icon.textureLocation());"]
 ]);
 patch(buttonPath, [
-  [`         this.extractDefaultSprite(graphics);
-         this.extractDefaultLabel(graphics.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE));`,
-  `         boolean stellarMenu = ${hosted}
-            && (net.minecraft.client.Minecraft.getInstance().gui.screen() instanceof net.minecraft.client.gui.screens.TitleScreen
-               || net.minecraft.client.Minecraft.getInstance().gui.screen() instanceof net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen);
-         if (stellarMenu) {
-            int color = !this.active ? 0xFF34343E : this.isHoveredOrFocused() ? 0xFF604283 : 0xFF35343F;
-            graphics.fill(this.getX(), this.getY(), this.getX() + this.getWidth(), this.getY() + this.getHeight(), color);
-            graphics.fill(this.getX(), this.getY() + this.getHeight() - 1, this.getX() + this.getWidth(), this.getY() + this.getHeight(), 0xFF777184);
-            this.extractDefaultLabel(graphics.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE));
-         } else {
-            this.extractDefaultSprite(graphics);
-            this.extractDefaultLabel(graphics.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE));
-         }`]
+  ["      graphics.blitSprite(", `      if (${hosted} && this.getWidth() >= 12 && this.getHeight() >= 12) {
+         boolean focused = this.overrideRenderHighlightedSprite != null
+            ? this.overrideRenderHighlightedSprite.get() : this.isHoveredOrFocused();
+         boolean primary = this.getMessage().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents label
+            && ("menu.multiplayer".equals(label.getKey()) || "selectServer.select".equals(label.getKey()));
+         int edge = !this.active ? 0xFF303941 : focused ? 0xFFD5DBFF : primary ? 0xFF9986FF : 0xFF46535F;
+         int face = !this.active ? 0xFF192026 : primary ? (focused ? 0xFF7259ED : 0xFF5842CE)
+            : focused ? 0xFF344354 : 0xFF222D37;
+         int x = this.getX(), y = this.getY(), r = x + this.getWidth(), b = y + this.getHeight();
+         int opacity = ARGB.white(this.alpha) & 0xFF000000;
+         edge = opacity | (edge & 0xFFFFFF);
+         face = opacity | (face & 0xFFFFFF);
+         graphics.fill(x + 2, y, r - 2, y + 1, edge);
+         graphics.fill(x + 2, b - 1, r - 2, b, edge);
+         graphics.fill(x, y + 2, x + 1, b - 2, edge);
+         graphics.fill(r - 1, y + 2, r, b - 2, edge);
+         graphics.fill(x + 1, y + 1, r - 1, b - 1, face);
+         return;
+      }
+      graphics.blitSprite(`]
 ]);
-console.log("Applied Stellar Bloom home and multiplayer menus");
+console.log("Applied Stellar Bloom menus and shared button theme");
