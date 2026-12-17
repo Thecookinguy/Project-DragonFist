@@ -64,6 +64,7 @@ replaceOnce('</body>', `
       <option value="fullresolution">Native resolution</option>
     </select>
     <small>Changing this reloads the game.</small>
+    <button type="button" id="stellar-hide-overlay">Hide panel · Ctrl+Shift+H to restore</button>
   </div>
 </details>
 <script>
@@ -83,6 +84,22 @@ replaceOnce('</body>', `
     }
   } catch (e) {}
   var select = document.getElementById("stellar-quality-select");
+  var overlay = document.getElementById("stellar-quality");
+  function setOverlayHidden(hidden) {
+    overlay.hidden = hidden;
+    overlay.open = false;
+    try { localStorage.setItem("stellarOverlayHidden", hidden ? "1" : "0"); } catch (e) {}
+  }
+  try { overlay.hidden = localStorage.getItem("stellarOverlayHidden") === "1"; } catch (e) {}
+  document.getElementById("stellar-hide-overlay").addEventListener("click", function () {
+    setOverlayHidden(true);
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.ctrlKey && event.shiftKey && event.code === "KeyH" && !event.repeat) {
+      event.preventDefault();
+      setOverlayHidden(!overlay.hidden);
+    }
+  }, true);
   select.value = mode;
   select.addEventListener("change", function () {
     var next = select.value;
