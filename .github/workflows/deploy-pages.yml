@@ -1,6 +1,9 @@
 name: Deploy 26.2 HTML to Pages
 
 on:
+  push:
+    branches: [main]
+    paths: ['scripts/brand-html.js']
   workflow_run:
     workflows: [Build Project Stellar Bloom 26.2 HTML]
     types: [completed]
@@ -23,7 +26,7 @@ concurrency:
 jobs:
   deploy:
     if: >-
-      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && startsWith(github.event.head_commit.message, '[refresh]')) || github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
@@ -32,11 +35,27 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Reuse compiled HTML only for a standalone branding change
+        id: branding
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS: ${{ github.event.before }}
+        run: |
+          files=$(gh api "repos/$GITHUB_REPOSITORY/compare/$PREVIOUS...$GITHUB_SHA" --jq '.files[].filename | select(. != ".github/workflows/deploy-pages.yml")')
+          if [ "$files" = "scripts/brand-html.js" ]; then
+            run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/build-26.2.yml/runs?branch=main&head_sha=$PREVIOUS&status=success&per_page=1" --jq '.workflow_runs[0].id // empty')
+            test -n "$run" || { echo "No matching build. Dispatch with a successful run ID."; exit 1; }
+            echo "id=$run" >> "$GITHUB_OUTPUT"
+          else
+            echo "Mixed change requires a full build."
+            exit 1
+          fi
       - name: Download successful HTML build
         uses: actions/download-artifact@v5
         with:
           name: eaglercraft-26.2-chromebook-baseline
-          run-id: ${{ github.event_name == 'workflow_dispatch' && inputs.build_run_id || github.event.workflow_run.id }}
+          run-id: ${{ github.event_name == 'workflow_dispatch' && inputs.build_run_id || steps.branding.outputs.id || github.event.workflow_run.id }}
           github-token: ${{ github.token }}
           path: downloaded
       - name: Prepare website

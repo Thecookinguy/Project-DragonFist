@@ -48,6 +48,8 @@ replaceOnce('</body>', `
   #stellar-boot .wordmark { font-size:clamp(25px,5vw,46px);font-weight:800;letter-spacing:.12em; }
   #stellar-boot .boot-rule { width:90px;height:2px;margin:26px auto 0;background:#b58bff; }
   #stellar-quality { position:fixed;right:6px;top:4px;z-index:2147483647;color:#fff;font:13px system-ui,sans-serif; }
+  /* Embedded browsers sometimes never grant pointer lock. */
+  body.stellar-ready #stellar-quality:not([open]):not(:hover):not(:focus-within) { opacity:0;transition:opacity .18s ease 5s; }
   #stellar-quality.playing { display:none; }
   #stellar-quality summary { cursor:pointer;list-style:none;padding:2px 8px;border-radius:8px;background:#151c22ed;border:1px solid #46535f; }
   #stellar-quality summary { width:fit-content;margin-left:auto;line-height:15px; }
@@ -90,6 +92,11 @@ replaceOnce('</body>', `
   } catch (e) {}
   var select = document.getElementById("stellar-quality-select");
   var overlay = document.getElementById("stellar-quality");
+  function startAutoHide() {
+    document.body.classList.add("stellar-ready");
+  }
+  document.addEventListener("pointerdown", startAutoHide, {capture:true, once:true});
+  document.addEventListener("keydown", startAutoHide, {capture:true, once:true});
   function syncPointerLock() {
     var playing = !!(document.pointerLockElement || document.mozPointerLockElement);
     overlay.classList.toggle("playing", playing);
