@@ -32,6 +32,11 @@ jobs:
           git clone --filter=blob:none --no-checkout https://github.com/kingjoeishere/Eaglercraft-26.2-Workspace.git source
           cd source
           git checkout f73bff91f0f0840bc958c09ab536dbba1e146b2e
+      - name: Prefer the Google Maven Central mirror when resolving build dependencies
+        working-directory: source
+        run: |
+          sed -i '1i pluginManagement { repositories { maven("https://maven-central.storage-download.googleapis.com/maven2/"); gradlePluginPortal() } }' settings.gradle.kts
+          sed -i '/mavenCentral()/i\        maven("https://maven-central.storage-download.googleapis.com/maven2/")' build.gradle.kts target_teavm*/build.gradle.kts
       - name: Install packaging dependency
         working-directory: source
         run: npm ci

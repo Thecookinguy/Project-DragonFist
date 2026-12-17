@@ -37,15 +37,15 @@ patch(vao, [
         Layout[] layout;`],
   [/int attributeIndex = 0;[^]*?\n\t\}\n\}/, `if (entry.lastVertexBindings != vertexBindings) {
             entry.layout = layouts.computeIfAbsent(vertexBindings, bindings -> {
-            List<Layout> result = new ArrayList<>();
-            for (int i = 0; i < bindings.length; i++) {
-                VertexFormat format = bindings[i];
-                if (format == null) continue;
-                for (VertexFormatElement e : format.getElements()) {
-                    result.add(new Layout(i, format, e));
+                List<Layout> result = new ArrayList<>();
+                for (int i = 0; i < bindings.length; i++) {
+                    VertexFormat format = bindings[i];
+                    if (format == null) continue;
+                    for (VertexFormatElement e : format.getElements()) {
+                        result.add(new Layout(i, format, e));
+                    }
                 }
-            }
-            return result.toArray(new Layout[0]);
+                return result.toArray(new Layout[0]);
             });
         }
         int slot = -1;
