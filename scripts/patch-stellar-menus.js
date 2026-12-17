@@ -47,10 +47,13 @@ patch(titlePath, [
             this.height / 4 + 5, 0xFFCEBDEB);`,
   `         int left = Math.max(24, this.width / 16);
          int markY = Math.max(28, this.height / 8);
-         graphics.fill(left + 11, markY, left + 14, markY + 26, 0xFFF4F2F8);
-         graphics.fill(left, markY + 11, left + 25, markY + 14, 0xFFF4F2F8);
-         graphics.fill(left + 7, markY + 7, left + 18, markY + 18, 0xFFF4F2F8);
-         graphics.fill(left + 10, markY + 10, left + 15, markY + 15, 0xFF1A1C25);
+         for (int row = 0; row < 28; row++) {
+            int spread = Math.max(0, 7 - Math.abs(row - 13));
+            int half = 1 + spread * 2;
+            int center = left + 13 + (row < 13 ? -1 : 1);
+            graphics.fill(center - half, markY + row, center + half + 1, markY + row + 1, 0xFFF4F2F8);
+         }
+         graphics.fill(left + 9, markY + 13, left + 17, markY + 15, 0xFF1A1C25);
          graphics.pose().pushMatrix();
          graphics.pose().translate(left, markY + 36);
          graphics.pose().scale(1.65F, 1.65F);
@@ -66,15 +69,20 @@ patch(titlePath, [
 patch(multiPath, [
   ["private final HeaderAndFooterLayout layout = new HeaderAndFooterLayout(this, 33, 60);", "private final HeaderAndFooterLayout layout = new HeaderAndFooterLayout(this, 46, 68);"],
   ["this.layout.getHeaderHeight(), 36));", "this.layout.getHeaderHeight(), 48));"],
+  ["      this.addRenderableWidget(new RelaySettingsLink(this, true));", "      RelaySettingsLink relayLink = this.addRenderableWidget(new RelaySettingsLink(this, true));\n      if (" + hosted + ") relayLink.setPosition(this.width - 170, 5);"],
   ["   @Override\n   public void onClose() {", `   @Override
    public void extractBackground(final net.minecraft.client.gui.GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
       if (${hosted}) {
          graphics.fill(0, 0, this.width, this.height, 0xFF171921);
          graphics.fill(0, 44, this.width, 45, 0xFF3B3946);
          graphics.fill(0, this.height - 68, this.width, this.height - 67, 0xFF3B3946);
-         graphics.fill(19, 11, 21, 34, 0xFFF4F2F8);
-         graphics.fill(9, 21, 31, 23, 0xFFF4F2F8);
-         graphics.fill(16, 18, 24, 26, 0xFFF4F2F8);
+         for (int row = 0; row < 28; row++) {
+            int spread = Math.max(0, 7 - Math.abs(row - 13));
+            int half = 1 + spread * 2;
+            int center = 20 + (row < 13 ? -1 : 1);
+            graphics.fill(center - half, 8 + row, center + half + 1, 9 + row, 0xFFF4F2F8);
+         }
+         graphics.fill(16, 21, 24, 23, 0xFF171921);
          graphics.text(this.font, "STELLAR BLOOM  /  26.2", 40, 18, 0xFFF4F2F8);
       } else {
          super.extractBackground(graphics, mouseX, mouseY, a);
@@ -85,8 +93,29 @@ patch(multiPath, [
    public void onClose() {`]
 ]);
 patch(listPath, [
+  ["      entriesToAdd.add(this.lanHeader);", "      if (net.lax1dude.eaglercraft.v1_8.EagRuntime.getPlatformType() == net.lax1dude.eaglercraft.v1_8.internal.EnumPlatformType.DESKTOP) entriesToAdd.add(this.lanHeader);"],
   ["      return 305;", "      return " + hosted + " ? Math.min(this.width - 48, 720) : 305;"],
-  ["         graphics.text(this.minecraft.font, this.serverData.name, this.getContentX() + 32 + 3, this.getContentY() + 1, -1);", "         graphics.text(this.minecraft.font, this.serverData.name, this.getContentX() + 42, this.getContentY() + 8, -1);"],
+  ["         graphics.text(this.minecraft.font, this.serverData.name, this.getContentX() + 32 + 3, this.getContentY() + 1, -1);", `         if (${hosted}) {
+            int rowColor = ServerSelectionList.this.getSelected() == this ? 0xFF32293F : 0xFF202129;
+            graphics.fill(this.getContentX(), this.getContentY() + 2, this.getContentX() + this.getContentWidth(), this.getContentY() + 46, rowColor);
+            if (ServerSelectionList.this.getSelected() == this) graphics.fill(this.getContentX(), this.getContentY() + 2, this.getContentX() + 2, this.getContentY() + 46, 0xFFB58BFF);
+            graphics.text(this.minecraft.font, this.serverData.name, this.getContentX() + 42, this.getContentY() + 8, -1);
+         } else {
+            graphics.text(this.minecraft.font, this.serverData.name, this.getContentX() + 35, this.getContentY() + 1, -1);
+         }`],
+  [`         List<FormattedCharSequence> lines = this.minecraft.font.split(this.serverData.motd, this.getContentWidth() - 32 - 2);
+
+         for (int i = 0; i < Math.min(lines.size(), 2); i++) {
+            graphics.text(this.minecraft.font, lines.get(i), this.getContentX() + 32 + 3, this.getContentY() + 12 + 9 * i, -8355712);
+         }`, `         if (${hosted}) {
+            String address = this.minecraft.font.plainSubstrByWidth(this.serverData.ip, Math.max(40, this.getContentWidth() - 140));
+            graphics.text(this.minecraft.font, address, this.getContentX() + 42, this.getContentY() + 25, 0xFFB6B0BF);
+         } else {
+            List<FormattedCharSequence> lines = this.minecraft.font.split(this.serverData.motd, this.getContentWidth() - 32 - 2);
+            for (int i = 0; i < Math.min(lines.size(), 2); i++) {
+               graphics.text(this.minecraft.font, lines.get(i), this.getContentX() + 35, this.getContentY() + 12 + 9 * i, -8355712);
+            }
+         }`],
   ["         this.extractIcon(graphics, this.getContentX(), this.getContentY(), this.icon.textureLocation());", "         this.extractIcon(graphics, this.getContentX() + 4, this.getContentY() + 6, this.icon.textureLocation());"]
 ]);
 patch(buttonPath, [
