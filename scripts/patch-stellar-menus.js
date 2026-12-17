@@ -64,8 +64,13 @@ patch(titlePath, [
 patch(multiPath, [
   ["private final HeaderAndFooterLayout layout = new HeaderAndFooterLayout(this, 33, 60);", "private final HeaderAndFooterLayout layout = new HeaderAndFooterLayout(this, 46, 68);"],
   ["this.layout.getHeaderHeight(), 36));", "this.layout.getHeaderHeight(), 48));"],
-  ["      this.addRenderableWidget(new RelaySettingsLink(this, true));", "      RelaySettingsLink relayLink = this.addRenderableWidget(new RelaySettingsLink(this, true));\n      if (" + hosted + ") relayLink.setPosition(this.width - 170, 26);"],
-  ["this.addRenderableWidget(new IsolatedAppLink(this));", "IsolatedAppLink appLink = this.addRenderableWidget(new IsolatedAppLink(this));\n         if (" + hosted + ") appLink.setPosition(this.width - 89, 26);"],
+  ["      this.layout.arrangeElements();", `      this.layout.arrangeElements();
+      if (${hosted}) {
+         for (var child : this.children()) {
+            if (child instanceof RelaySettingsLink link) link.setPosition(this.width - 170, 29);
+            if (child instanceof IsolatedAppLink app) app.setPosition(this.width - 89, 29);
+         }
+      }`],
   ["   @Override\n   public void onClose() {", `   @Override
    public void extractBackground(final net.minecraft.client.gui.GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
       if (${hosted}) {
@@ -87,8 +92,8 @@ patch(listPath, [
   ["      return 305;", "      return " + hosted + " ? Math.min(this.width - 48, 720) : 305;"],
   ["         graphics.text(this.minecraft.font, this.serverData.name, this.getContentX() + 32 + 3, this.getContentY() + 1, -1);", `         if (${hosted}) {
             int rowColor = ServerSelectionList.this.getSelected() == this ? 0xFF302E50 : hovered ? 0xFF25303B : 0xFF1A2229;
-            graphics.fill(this.getContentX(), this.getContentY() + 2, this.getContentX() + this.getContentWidth(), this.getContentY() + 46, rowColor);
-            if (ServerSelectionList.this.getSelected() == this) graphics.fill(this.getContentX(), this.getContentY() + 2, this.getContentX() + 2, this.getContentY() + 46, 0xFFB58BFF);
+            graphics.fill(this.getContentX(), this.getContentY() + 2, this.getContentX() + this.getContentWidth(), this.getContentY() + 42, rowColor);
+            if (ServerSelectionList.this.getSelected() == this) graphics.fill(this.getContentX(), this.getContentY() + 2, this.getContentX() + 2, this.getContentY() + 42, 0xFFB58BFF);
             graphics.text(this.minecraft.font, this.serverData.name, this.getContentX() + 42, this.getContentY() + 8, -1);
          } else {
             graphics.text(this.minecraft.font, this.serverData.name, this.getContentX() + 35, this.getContentY() + 1, -1);
@@ -131,3 +136,17 @@ patch(buttonPath, [
       graphics.blitSprite(`]
 ]);
 console.log("Applied Stellar Bloom menus and shared button theme");
+
+// Keep the icon, hover artwork and hit tests in the same coordinate system.
+const rows = fs.readFileSync(listPath, "utf8");
+const statusStart = rows.indexOf("int statusIconX =");
+const hoverStart = rows.indexOf("if (hovered) {", statusStart);
+const hitEnd = rows.indexOf("return super.mouseClicked(event, doubleClick);", hoverStart);
+if (statusStart < 0 || hoverStart < 0 || hitEnd < 0) throw Error("Missing online server controls");
+const controls = rows.slice(hoverStart, hitEnd);
+const status = rows.slice(statusStart, hoverStart);
+patch(listPath, [
+  [status, status.replaceAll("this.getContentY()", "(this.getContentY() + 8)")],
+  [controls, controls.replaceAll("this.getContentX()", "(this.getContentX() + 4)")
+    .replaceAll("this.getContentY()", "(this.getContentY() + 6)")]
+]);

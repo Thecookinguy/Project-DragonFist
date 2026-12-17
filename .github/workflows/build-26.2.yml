@@ -57,6 +57,8 @@ jobs:
         run: node scripts/patch-stellar-menus.js source/game/src/main/java/net/minecraft/client/gui/screens/TitleScreen.java source/game/src/main/java/net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen.java source/game/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java source/game/src/main/java/net/minecraft/client/gui/components/AbstractButton.java
       - name: Cache WebGL texture state between model draws
         run: node scripts/patch-webgl-texture-state.js source/platform-teavm/src/main/java/net/lax1dude/eaglercraft/v1_8/internal/webgl2/WebGL2Texture.java source/platform-teavm/src/main/java/net/lax1dude/eaglercraft/v1_8/internal/webgl2/WebGL2CommandEncoder.java
+      - name: Optimize HUD and staged vertex uploads
+        run: node scripts/patch-stellar-frame.js source/game/src/main/java/net/minecraft/client/gui/Hud.java source/game/src/main/java/net/minecraft/client/gui/components/ChatComponent.java source/game/src/main/java/net/minecraft/client/renderer/StagedVertexBuffer.java
       - name: Restore sound pack from original 26.2 HTML
         run: |
           curl --fail --location --retry 3 --output original-26.2.html \

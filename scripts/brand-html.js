@@ -48,6 +48,7 @@ replaceOnce('</body>', `
   #stellar-boot .wordmark { font-size:clamp(25px,5vw,46px);font-weight:800;letter-spacing:.12em; }
   #stellar-boot .boot-rule { width:90px;height:2px;margin:26px auto 0;background:#b58bff; }
   #stellar-quality { position:fixed;right:6px;top:4px;z-index:2147483647;color:#fff;font:13px system-ui,sans-serif; }
+  #stellar-quality.playing { display:none; }
   #stellar-quality summary { cursor:pointer;list-style:none;padding:2px 8px;border-radius:8px;background:#151c22ed;border:1px solid #46535f; }
   #stellar-quality summary { width:fit-content;margin-left:auto;line-height:15px; }
   #stellar-quality button { display:block;margin-top:10px;padding:7px 10px;border-radius:6px;background:#222d37;border:1px solid #46535f;color:#d5dbff;cursor:pointer; }
@@ -89,6 +90,14 @@ replaceOnce('</body>', `
   } catch (e) {}
   var select = document.getElementById("stellar-quality-select");
   var overlay = document.getElementById("stellar-quality");
+  function syncPointerLock() {
+    var playing = !!(document.pointerLockElement || document.mozPointerLockElement);
+    overlay.classList.toggle("playing", playing);
+    if (playing) overlay.open = false;
+  }
+  document.addEventListener("pointerlockchange", syncPointerLock);
+  document.addEventListener("mozpointerlockchange", syncPointerLock);
+  syncPointerLock();
   function setOverlayHidden(hidden) {
     overlay.hidden = hidden;
     overlay.open = false;
