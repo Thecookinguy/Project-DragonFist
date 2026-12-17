@@ -71,6 +71,7 @@ replaceOnce('</body>', `
       <option value="fullresolution">Native resolution</option>
     </select>
     <small>Changing this reloads the game.</small>
+    <small>Alt+H · Toggle minimal HUD in game</small>
     <button type="button" id="stellar-hide-overlay">Hide panel · Ctrl+Shift+H to restore</button>
   </div>
 </details>
