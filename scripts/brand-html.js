@@ -18,6 +18,8 @@ function replaceOnce(before, after) {
   html = html.slice(0, first) + after + html.slice(first + before.length);
 }
 
+const mark = fs.readFileSync(require("node:path").join(__dirname, "../assets/dragon-mark.png")).toString("base64");
+html = html.replace(/(<link rel="icon" type="image\/png" href="data:image\/png;base64,)[^"]+/, "$1" + mark);
 replaceOnce('worldsDB: "worlds"', 'worldsDB: "dragonfist-worlds"');
 replaceOnce('resourcePacksDB: "resourcePacks"', 'resourcePacksDB: "dragonfist-packs"');
 replaceOnce(
@@ -30,7 +32,7 @@ replaceOnce("Loading Eaglercraft 26.2 runtime…", "Loading Project DragonFist 2
 replaceOnce("Eaglercraft requires landscape mode on phones.", "Project DragonFist works best in landscape mode.");
 replaceOnce(
   '<div id="mojang_stage"',
-  '<div id="stellar-boot"><img width="80" height="80" alt="" src="data:image/png;base64,' + fs.readFileSync(require("node:path").join(__dirname, "../assets/dragon-mark.png")).toString("base64") + '"><div class="wordmark">DRAGONFIST</div><div class="boot-rule"></div></div>\n\t\t\t\t<div id="mojang_stage"'
+  '<div id="stellar-boot"><img width="80" height="80" alt="" src="data:image/png;base64,' + mark + '"><div class="wordmark">DRAGONFIST</div><div class="boot-rule"></div></div>\n\t\t\t\t<div id="mojang_stage"'
 );
 const bootImage = /<img id="boot_image"[^>]*\/>/g;
 if ((html.match(bootImage) || []).length !== 1) throw new Error("Expected one boot image");
@@ -61,7 +63,9 @@ replaceOnce('</body>', `
   #stellar-quality summary::-webkit-details-marker { display:none; }
   #stellar-quality .panel { margin-top:5px;padding:10px;border-radius:8px;background:#1e1919fa;border:1px solid #584543;box-shadow:0 4px 20px #0009; }
   #stellar-quality select { display:block;margin-top:6px;min-width:150px;padding:5px;color:#fff;background:#302728;border:1px solid #584543;border-radius:5px; }
+  #dragon-stats {position:fixed;left:8px;bottom:8px;pointer-events:none;z-index:2147483646;background:#141216ed;color:#ffe1b1;padding:7px 10px;font:12px/1.5 monospace;border-left:2px solid #ff863a;white-space:pre;}
 </style>
+<output id="dragon-stats" hidden aria-live="off"></output>
 <details id="stellar-quality">
   <summary>Display</summary>
   <div class="panel"><label for="stellar-quality-select">Resolution</label>
@@ -74,6 +78,7 @@ replaceOnce('</body>', `
     </select>
     <small>Changing this reloads the game.</small>
     <small>Alt+H · Toggle minimal HUD in game</small>
+    <button type="button" id="dragon-meter" aria-pressed="false">Show terrain stats</button>
     <button type="button" id="stellar-hide-overlay">Hide panel · Ctrl+Shift+H to restore</button>
   </div>
 </details>
@@ -123,6 +128,26 @@ replaceOnce('</body>', `
       setOverlayHidden(!overlay.hidden);
     }
   }, true);
+  var meter = document.getElementById("dragon-meter");
+  var stats = document.getElementById("dragon-stats");
+  var timer;
+  function updateStats() {
+    if (document.hidden) return;
+    var pool = window.__meshWorkerPool;
+    var ms = pool && pool.frameP95Ms;
+    var label = pool ? "Last terrain sample  ·  " + pool.ready + " workers ready" +
+        "\\nQueued sections " + pool.queuedSections + "  ·  In flight " + pool.inFlight +
+        (ms > 0 ? "\\nFrame time P95  " + ms.toFixed(1) + " ms" : "") :
+        "Waiting for terrain";
+    if (stats.textContent !== label) stats.textContent = label;
+  }
+  meter.addEventListener("click", function () {
+    stats.hidden = !stats.hidden;
+    meter.setAttribute("aria-pressed", String(!stats.hidden));
+    meter.textContent = stats.hidden ? "Show terrain stats" : "Hide terrain stats";
+    if (stats.hidden) clearInterval(timer);
+    else { updateStats(); timer = setInterval(updateStats, 1000); }
+  });
   select.value = mode;
   select.addEventListener("change", function () {
     var next = select.value;

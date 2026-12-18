@@ -26,3 +26,19 @@ The Pages workflow applies the browser shell and generates SHA256SUMS.
 The published page requests separate world and resource pack database names.
 No existing saves are migrated. GitHub Pages sites under one account still
 share a browser origin, so use a separate browser profile for full isolation.
+
+## Hosted loader
+
+[Standalone HTML](https://thecookinguy.github.io/Project-DragonFist/DragonFist-26.2.html)
+is also available. Save that file for a single-file copy. The main site streams
+three gzip-compressed Wasm modules through the browser's native decompressor
+and uses separate asset and sound packs. Every component has a content-derived
+URL so unchanged files can be reused from the HTTP cache across updates.
+Network use depends on browser caching. This changes startup, not the FPS cap.
+
+Display → Show terrain stats displays the last sample published by the terrain
+worker pool. The values can stay unchanged when idle. P95 shows the 95th
+percentile frame duration in milliseconds when available. Smaller is smoother.
+The overlay is off by default and stops polling when switched off.
+
+Run the loader checks with Node 24 using `node --test tests/stream.test.js`.
