@@ -42,3 +42,14 @@ percentile frame duration in milliseconds when available. Smaller is smoother.
 The overlay is off by default and stops polling when switched off.
 
 Run the loader checks with Node 24 using `node --test tests/stream.test.js`.
+
+## Deploy without GitHub
+
+Download [DragonFist-AWS.zip](https://thecookinguy.github.io/Project-DragonFist/DragonFist-AWS.zip)
+or share that ZIP directly. Use [AWS Amplify manual deployment](https://docs.aws.amazon.com/amplify/latest/userguide/manual-deploys.html)
+with a prebuilt static app. The ZIP root has index.html and data/. Keep both
+together. Use the HTTPS site URL, and serve .gz.bin files as binary bytes
+without adding a gzip Content-Encoding header for the inner compression.
+The browser decompresses that layer. No repository integration or build command
+is required. Users still need network access to the game server.
+A different hostname uses separate browser storage.

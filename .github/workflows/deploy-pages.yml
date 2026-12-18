@@ -71,7 +71,9 @@ jobs:
           cp site/index.html site/DragonFist-26.2.html
           node scripts/package-pages.js site
           cd site
-          sha256sum index.html DragonFist-26.2.html data/*/* > SHA256SUMS
+          zip -q -0 DragonFist-AWS.zip index.html data/*/*
+          unzip -tq DragonFist-AWS.zip
+          sha256sum index.html DragonFist-26.2.html DragonFist-AWS.zip data/*/* > SHA256SUMS
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

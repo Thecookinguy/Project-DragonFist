@@ -63,7 +63,9 @@ replaceOnce('</body>', `
   #stellar-quality summary::-webkit-details-marker { display:none; }
   #stellar-quality .panel { margin-top:5px;padding:10px;border-radius:8px;background:#1e1919fa;border:1px solid #584543;box-shadow:0 4px 20px #0009; }
   #stellar-quality select { display:block;margin-top:6px;min-width:150px;padding:5px;color:#fff;background:#302728;border:1px solid #584543;border-radius:5px; }
-  #dragon-stats {position:fixed;left:8px;bottom:8px;pointer-events:none;z-index:2147483646;background:#141216ed;color:#ffe1b1;padding:7px 10px;font:12px/1.5 monospace;border-left:2px solid #ff863a;white-space:pre;}
+  #dragon-stats {position:fixed;left:4px;top:26px;pointer-events:none;z-index:2147483646;background:#141216ed;color:#ffe1b1;padding:4px 6px;font:11px/1.35 monospace;border-left:2px solid #ff863a;white-space:pre;}
+  .panel #dragon-stats {position:static;display:block;margin-top:6px;}
+  .panel #dragon-stats[hidden] {display:none;}
 </style>
 <output id="dragon-stats" hidden aria-live="off"></output>
 <details id="stellar-quality">
@@ -131,12 +133,15 @@ replaceOnce('</body>', `
   var meter = document.getElementById("dragon-meter");
   var stats = document.getElementById("dragon-stats");
   var timer;
+  var panel = meter.parentNode;
   function updateStats() {
     if (document.hidden) return;
     var pool = window.__meshWorkerPool;
+    var target = pool && pool.ready > 0 ? document.body : panel;
+    if (stats.parentNode !== target) target.appendChild(stats);
     var ms = pool && pool.frameP95Ms;
-    var label = pool ? "Last terrain sample  ·  " + pool.ready + " workers ready" +
-        "\\nQueued sections " + pool.queuedSections + "  ·  In flight " + pool.inFlight +
+    var label = pool ? "Workers " + pool.ready + "  ·  Queue " + pool.queuedSections +
+        "  ·  Busy " + pool.inFlight +
         (ms > 0 ? "\\nFrame time P95  " + ms.toFixed(1) + " ms" : "") :
         "Waiting for terrain";
     if (stats.textContent !== label) stats.textContent = label;
