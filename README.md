@@ -3,8 +3,22 @@
 [Play DragonFist 26.2](https://thecookinguy.github.io/Project-DragonFist/)
 
 An independent browser build based on [Stellar Bloom](https://github.com/Thecookinguy/project-stellar-bloom/tree/ff5dfeb).
-Choose Multiplayer for UnlimitedSMP via Relay or WSS. Display selects the resolution.
+Choose Multiplayer for UnlimitedSMP via Relay or WSS.
 Alt+H toggles the minimal HUD. Ctrl+Shift+H restores a hidden display panel.
+
+## Distance profiles
+
+Open Display to choose a profile independently of resolution. Apply and reload
+before joining a server, or bookmark a profile below.
+
+| Profile | Render distance | Simulation distance |
+| --- | ---: | ---: |
+| [Dragon Lite](https://thecookinguy.github.io/Project-DragonFist/?profile=lite) | 2 chunks | 2 chunks |
+| [Dragon Balanced](https://thecookinguy.github.io/Project-DragonFist/?profile=balanced) | 6 chunks | 4 chunks |
+| [Dragon Extreme](https://thecookinguy.github.io/Project-DragonFist/?profile=extreme) | 8 chunks | 6 chunks |
+
+Choose In-game settings for manual control. A profile sets both distances each
+time it loads. Multiplayer servers control simulation and how much terrain they send.
 
 ## Rendering
 
