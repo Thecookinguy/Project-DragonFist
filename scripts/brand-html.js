@@ -18,17 +18,19 @@ function replaceOnce(before, after) {
   html = html.slice(0, first) + after + html.slice(first + before.length);
 }
 
+replaceOnce('worldsDB: "worlds"', 'worldsDB: "dragonfist-worlds"');
+replaceOnce('resourcePacksDB: "resourcePacks"', 'resourcePacksDB: "dragonfist-packs"');
 replaceOnce(
   "<title>Eaglercraft 26.2 u1</title>",
-  '<title>Project Stellar Bloom · 26.2</title>\n\t<meta name="theme-color" content="#17102c" />\n\t<meta name="description" content="Project Stellar Bloom: a 26.2 browser client for Chromebooks." />'
+  '<title>Project DragonFist · 26.2</title>\n\t<meta name="theme-color" content="#171416" />\n\t<meta name="description" content="Project DragonFist: a 26.2 browser client for Chromebooks." />'
 );
-replaceOnce("Eaglercraft could not continue.", "Project Stellar Bloom could not continue.");
-replaceOnce('alt="EaglercraftX Wasm-GC"', 'alt="Project Stellar Bloom"');
-replaceOnce("Loading Eaglercraft 26.2 runtime…", "Loading Project Stellar Bloom 26.2…");
-replaceOnce("Eaglercraft requires landscape mode on phones.", "Project Stellar Bloom works best in landscape mode.");
+replaceOnce("Eaglercraft could not continue.", "Project DragonFist could not continue.");
+replaceOnce('alt="EaglercraftX Wasm-GC"', 'alt="Project DragonFist"');
+replaceOnce("Loading Eaglercraft 26.2 runtime…", "Loading Project DragonFist 26.2…");
+replaceOnce("Eaglercraft requires landscape mode on phones.", "Project DragonFist works best in landscape mode.");
 replaceOnce(
   '<div id="mojang_stage"',
-  '<div id="stellar-boot"><img width="52" height="52" alt="" src="data:image/png;base64,' + fs.readFileSync(require("node:path").join(__dirname, "../assets/stellar-mark.png")).toString("base64") + '"><div class="wordmark">STELLAR BLOOM</div><div class="boot-rule"></div></div>\n\t\t\t\t<div id="mojang_stage"'
+  '<div id="stellar-boot"><img width="80" height="80" alt="" src="data:image/png;base64,' + fs.readFileSync(require("node:path").join(__dirname, "../assets/dragon-mark.png")).toString("base64") + '"><div class="wordmark">DRAGONFIST</div><div class="boot-rule"></div></div>\n\t\t\t\t<div id="mojang_stage"'
 );
 const bootImage = /<img id="boot_image"[^>]*\/>/g;
 if ((html.match(bootImage) || []).length !== 1) throw new Error("Expected one boot image");
@@ -40,25 +42,25 @@ replaceOnce(
 
 replaceOnce('</body>', `
 <style>
-  #loading_screen:not(.minecraft-stage) { background:#11171c !important;color:#f4efff; }
-  #loading_screen:not(.minecraft-stage) #boot_status { color:#b9a8cf; }
+  #loading_screen:not(.minecraft-stage) { background:#141216 !important;color:#fff0d9; }
+  #loading_screen:not(.minecraft-stage) #boot_status { color:#edb791; }
   #loading_screen.minecraft-stage #stellar-boot { display:none; }
   #stellar-boot { text-align:center;font-family:system-ui,sans-serif; }
   #stellar-boot img { display:block;margin:0 auto 18px; }
   #stellar-boot .wordmark { font-size:clamp(25px,5vw,46px);font-weight:800;letter-spacing:.12em; }
-  #stellar-boot .boot-rule { width:90px;height:2px;margin:26px auto 0;background:#b58bff; }
+  #stellar-boot .boot-rule { width:90px;height:2px;margin:26px auto 0;background:#ff863a; }
   #stellar-quality { position:fixed;right:6px;top:4px;z-index:2147483647;color:#fff;font:13px system-ui,sans-serif; }
   /* Embedded browsers sometimes never grant pointer lock. */
   body.stellar-ready #stellar-quality:not([open]):not(:hover):not(:focus-within) { opacity:0;transition:opacity .18s ease 5s; }
   #stellar-quality.playing { display:none; }
-  #stellar-quality summary { cursor:pointer;list-style:none;padding:2px 8px;border-radius:8px;background:#151c22ed;border:1px solid #46535f; }
+  #stellar-quality summary { cursor:pointer;list-style:none;padding:2px 8px;border-radius:8px;background:#1e1919ed;border:1px solid #584543; }
   #stellar-quality summary { width:fit-content;margin-left:auto;line-height:15px; }
-  #stellar-quality button { display:block;margin-top:10px;padding:7px 10px;border-radius:6px;background:#222d37;border:1px solid #46535f;color:#d5dbff;cursor:pointer; }
-  #stellar-quality small { display:block;margin-top:6px;color:#b5bfd1; }
-  #stellar-quality :is(button,summary,select):is(:hover,:focus-visible) { border-color:#9986ff;background:#344354; }
+  #stellar-quality button { display:block;margin-top:10px;padding:7px 10px;border-radius:6px;background:#302728;border:1px solid #584543;color:#ffe1b1;cursor:pointer; }
+  #stellar-quality small { display:block;margin-top:6px;color:#d7c8c0; }
+  #stellar-quality :is(button,summary,select):is(:hover,:focus-visible) { border-color:#ff9654;background:#53352b; }
   #stellar-quality summary::-webkit-details-marker { display:none; }
-  #stellar-quality .panel { margin-top:5px;padding:10px;border-radius:8px;background:#151c22fa;border:1px solid #46535f;box-shadow:0 4px 20px #0009; }
-  #stellar-quality select { display:block;margin-top:6px;min-width:150px;padding:5px;color:#fff;background:#222d37;border:1px solid #46535f;border-radius:5px; }
+  #stellar-quality .panel { margin-top:5px;padding:10px;border-radius:8px;background:#1e1919fa;border:1px solid #584543;box-shadow:0 4px 20px #0009; }
+  #stellar-quality select { display:block;margin-top:6px;min-width:150px;padding:5px;color:#fff;background:#302728;border:1px solid #584543;border-radius:5px; }
 </style>
 <details id="stellar-quality">
   <summary>Display</summary>
@@ -77,7 +79,7 @@ replaceOnce('</body>', `
 </details>
 <script>
 (function () {
-  var key = "stellarQuality";
+  var key = "dragonFistQuality";
   var modes = ["ultralite", "lite", "balanced", "fullresolution"];
   var params = new URLSearchParams(location.search);
   var mode = modes.find(function (name) { return params.has(name); }) || "auto";
@@ -109,9 +111,9 @@ replaceOnce('</body>', `
   function setOverlayHidden(hidden) {
     overlay.hidden = hidden;
     overlay.open = false;
-    try { localStorage.setItem("stellarOverlayHidden", hidden ? "1" : "0"); } catch (e) {}
+    try { localStorage.setItem("dragonFistOverlayHidden", hidden ? "1" : "0"); } catch (e) {}
   }
-  try { overlay.hidden = localStorage.getItem("stellarOverlayHidden") === "1"; } catch (e) {}
+  try { overlay.hidden = localStorage.getItem("dragonFistOverlayHidden") === "1"; } catch (e) {}
   document.getElementById("stellar-hide-overlay").addEventListener("click", function () {
     setOverlayHidden(true);
   });

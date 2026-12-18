@@ -20,15 +20,15 @@ replaceOnce(`      this.extractPanorama(graphics, a);
       if (stellarWeb) {
          // A static surface avoids rendering the rotating panorama behind the menu.
          graphics.fillGradient(0, 0, this.width, this.height, 0xFF111426, 0xFF2B1B42);
-         graphics.fill(0, 0, 4, this.height, 0xFFB58BFF);
-         graphics.fill(18, 18, 86, 20, 0xFFB58BFF);
-         graphics.fill(this.width - 86, this.height - 20, this.width - 18, this.height - 18, 0xFFB58BFF);
+         graphics.fill(0, 0, 4, this.height, 0xFFFF863A);
+         graphics.fill(18, 18, 86, 20, 0xFFFF863A);
+         graphics.fill(this.width - 86, this.height - 20, this.width - 18, this.height - 18, 0xFFFF863A);
       } else {
          this.extractPanorama(graphics, a);
       }
       super.extractRenderState(graphics, mouseX, mouseY, a);
       if (stellarWeb) {
-         String brand = "STELLAR BLOOM";
+         String brand = "DRAGONFIST";
          graphics.pose().pushMatrix();
          graphics.pose().translate(this.width / 2.0F, this.height / 4.0F - 21.0F);
          graphics.pose().scale(2.0F, 2.0F);
@@ -47,8 +47,8 @@ replaceOnce(`         // Eagler branding (kept minimal per Matej)
          graphics.text(this.font, Component.translatableWithFallback("eagler.menu.rewrittenBy", "Rewritten by %s",
                   net.lax1dude.eaglercraft.v1_8.EaglercraftVersion.projectForkVendor),
             2, this.height - 10, ARGB.white(widgetFade));`,
-`         graphics.text(this.font, "STELLAR BLOOM 26.2", 12, this.height - 20, 0xFFCEBDEB);
+`         graphics.text(this.font, "DRAGONFIST 26.2", 12, this.height - 20, 0xFFCEBDEB);
          graphics.text(this.font, "Light enough to launch. Ready to play.", 12, this.height - 10, 0xFFCEBDEB);`);
 
 fs.writeFileSync(file, source);
-console.log("Applied static Stellar Bloom title screen");
+console.log("Applied static DragonFist title screen");

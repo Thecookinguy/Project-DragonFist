@@ -14,7 +14,7 @@ function patch(path, changes) {
 }
 const hosted = "net.lax1dude.eaglercraft.v1_8.minecraft.EaglerHosted.isActive()";
 patch(titlePath, [
-  ["   private static final Component TITLE = Component.translatable(\"narrator.screen.title\");", "   private static final Component TITLE = Component.translatable(\"narrator.screen.title\");\n   public static final net.minecraft.resources.Identifier STELLAR_MARK = net.minecraft.resources.Identifier.withDefaultNamespace(\"textures/gui/title/stellar_mark.png\");\n   private static final net.minecraft.resources.Identifier STELLAR_LANDSCAPE = net.minecraft.resources.Identifier.withDefaultNamespace(\"textures/gui/title/stellar_landscape.png\");"],
+  ["   private static final Component TITLE = Component.translatable(\"narrator.screen.title\");", "   private static final Component TITLE = Component.translatable(\"narrator.screen.title\");\n   public static final net.minecraft.resources.Identifier STELLAR_MARK = net.minecraft.resources.Identifier.withDefaultNamespace(\"textures/gui/title/dragon_mark.png\");\n   private static final net.minecraft.resources.Identifier STELLAR_LANDSCAPE = net.minecraft.resources.Identifier.withDefaultNamespace(\"textures/gui/title/dragon_landscape.png\");"],
   ["      int topPos = this.height / 4 + 48;", `      boolean stellarHosted = ${hosted};
       int stellarLeft = Math.max(24, this.width / 16);
       int stellarButtonWidth = Math.min(200, Math.max(110, this.width / 2 - stellarLeft - 24));
@@ -29,14 +29,14 @@ patch(titlePath, [
   ["            .bounds(this.width / 2 - 100, topPos, 200, 20)", "            .bounds(" + hosted + " ? Math.max(24, this.width / 16) : this.width / 2 - 100, topPos, " + hosted + " ? Math.min(200, Math.max(110, this.width / 2 - Math.max(24, this.width / 16) - 24)) : 200, 20)"],
   ["}).bounds(this.width / 2 - 100, var7 = topPos + spacing, 200, 20)", "}).bounds(" + hosted + " ? Math.max(24, this.width / 16) : this.width / 2 - 100, var7 = topPos + spacing, " + hosted + " ? Math.min(200, Math.max(110, this.width / 2 - Math.max(24, this.width / 16) - 24)) : 200, 20)"],
   [`         graphics.fillGradient(0, 0, this.width, this.height, 0xFF111426, 0xFF2B1B42);
-         graphics.fill(0, 0, 4, this.height, 0xFFB58BFF);
-         graphics.fill(18, 18, 86, 20, 0xFFB58BFF);
-         graphics.fill(this.width - 86, this.height - 20, this.width - 18, this.height - 18, 0xFFB58BFF);`,
+         graphics.fill(0, 0, 4, this.height, 0xFFFF863A);
+         graphics.fill(18, 18, 86, 20, 0xFFFF863A);
+         graphics.fill(this.width - 86, this.height - 20, this.width - 18, this.height - 18, 0xFFFF863A);`,
   `         graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, STELLAR_LANDSCAPE,
-            0, 0, 0.0F, 0.0F, this.width, this.height, 1536, 1024, 1536, 1024);
-         graphics.fill(0, 0, this.width / 2, this.height, 0xEB11171C);
-         graphics.fill(this.width / 2, 0, this.width / 2 + 1, this.height, 0xFF303941);`],
-  [`         String brand = "STELLAR BLOOM";
+            0, 0, 0.0F, 0.0F, this.width, this.height, 1280, 720, 1280, 720);
+         graphics.fill(0, 0, this.width / 2, this.height, 0xEB141216);
+         graphics.fill(this.width / 2, 0, this.width / 2 + 1, this.height, 0xFF483633);`],
+  [`         String brand = "DRAGONFIST";
          graphics.pose().pushMatrix();
          graphics.pose().translate(this.width / 2.0F, this.height / 4.0F - 21.0F);
          graphics.pose().scale(2.0F, 2.0F);
@@ -51,13 +51,13 @@ patch(titlePath, [
          graphics.pose().pushMatrix();
          graphics.pose().translate(left, markY + 36);
          graphics.pose().scale(1.65F, 1.65F);
-         graphics.text(this.font, "STELLAR BLOOM", 0, 0, ARGB.white(widgetFade));
+         graphics.text(this.font, "DRAGONFIST", 0, 0, ARGB.white(widgetFade));
          graphics.pose().popMatrix();
-         graphics.text(this.font, "26.2", left, markY + 57, 0xFFBBB7C7);
+         graphics.text(this.font, "26.2", left, markY + 57, 0xFFffa463);
          graphics.text(this.font, "Play", left, Math.max(99, this.height / 2 - 22), 0xFFF4F2F8);`],
   [`      if (this.splash != null && !this.minecraft.options.hideSplashTexts().get()) {`, `      if (!stellarWeb && this.splash != null && !this.minecraft.options.hideSplashTexts().get()) {`],
   [`      if (${hosted}) {
-         graphics.text(this.font, "STELLAR BLOOM 26.2", 12, this.height - 20, 0xFFCEBDEB);
+         graphics.text(this.font, "DRAGONFIST 26.2", 12, this.height - 20, 0xFFCEBDEB);
          graphics.text(this.font, "Light enough to launch. Ready to play.", 12, this.height - 10, 0xFFCEBDEB);
       } else {`, `      if (!stellarWeb) {`]
 ]);
@@ -74,11 +74,11 @@ patch(multiPath, [
   ["   @Override\n   public void onClose() {", `   @Override
    public void extractBackground(final net.minecraft.client.gui.GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
       if (${hosted}) {
-         graphics.fill(0, 0, this.width, this.height, 0xFF11171C);
-         graphics.fill(0, 44, this.width, 45, 0xFF303941);
-         graphics.fill(0, this.height - 68, this.width, this.height - 67, 0xFF303941);
+         graphics.fill(0, 0, this.width, this.height, 0xFF141216);
+         graphics.fill(0, 44, this.width, 45, 0xFF483633);
+         graphics.fill(0, this.height - 68, this.width, this.height - 67, 0xFF483633);
          graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, net.minecraft.client.gui.screens.TitleScreen.STELLAR_MARK, 7, 7, 0.0F, 0.0F, 32, 32, 128, 128, 128, 128);
-         if (this.width >= 500) graphics.text(this.font, "STELLAR BLOOM", 44, 18, 0xFFD5DBFF);
+         if (this.width >= 500) graphics.text(this.font, "DRAGONFIST", 44, 18, 0xFFFFE1B1);
       } else {
          super.extractBackground(graphics, mouseX, mouseY, a);
       }
@@ -91,9 +91,9 @@ patch(listPath, [
   ["      entriesToAdd.add(this.lanHeader);", "      if (net.lax1dude.eaglercraft.v1_8.EagRuntime.getPlatformType() == net.lax1dude.eaglercraft.v1_8.internal.EnumPlatformType.DESKTOP) entriesToAdd.add(this.lanHeader);"],
   ["      return 305;", "      return " + hosted + " ? Math.min(this.width - 48, 720) : 305;"],
   ["         graphics.text(this.minecraft.font, this.serverData.name, this.getContentX() + 32 + 3, this.getContentY() + 1, -1);", `         if (${hosted}) {
-            int rowColor = ServerSelectionList.this.getSelected() == this ? 0xFF302E50 : hovered ? 0xFF25303B : 0xFF1A2229;
+            int rowColor = ServerSelectionList.this.getSelected() == this ? 0xFF52291c : hovered ? 0xFF372726 : 0xFF211c1e;
             graphics.fill(this.getContentX(), this.getContentY() + 2, this.getContentX() + this.getContentWidth(), this.getContentY() + 42, rowColor);
-            if (ServerSelectionList.this.getSelected() == this) graphics.fill(this.getContentX(), this.getContentY() + 2, this.getContentX() + 2, this.getContentY() + 42, 0xFFB58BFF);
+            if (ServerSelectionList.this.getSelected() == this) graphics.fill(this.getContentX(), this.getContentY() + 2, this.getContentX() + 2, this.getContentY() + 42, 0xFFFF863A);
             graphics.text(this.minecraft.font, this.serverData.name, this.getContentX() + 42, this.getContentY() + 8, -1);
          } else {
             graphics.text(this.minecraft.font, this.serverData.name, this.getContentX() + 35, this.getContentY() + 1, -1);
@@ -104,7 +104,7 @@ patch(listPath, [
             graphics.text(this.minecraft.font, lines.get(i), this.getContentX() + 32 + 3, this.getContentY() + 12 + 9 * i, -8355712);
          }`, `         if (${hosted}) {
             String address = this.minecraft.font.plainSubstrByWidth(this.serverData.ip, Math.max(40, this.getContentWidth() - 140));
-            graphics.text(this.minecraft.font, address, this.getContentX() + 42, this.getContentY() + 25, 0xFFB6B0BF);
+            graphics.text(this.minecraft.font, address, this.getContentX() + 42, this.getContentY() + 25, 0xFFcebdb3);
          } else {
             List<FormattedCharSequence> lines = this.minecraft.font.split(this.serverData.motd, this.getContentWidth() - 32 - 2);
             for (int i = 0; i < Math.min(lines.size(), 2); i++) {
@@ -119,9 +119,9 @@ patch(buttonPath, [
             ? this.overrideRenderHighlightedSprite.get() : this.isHoveredOrFocused();
          boolean primary = this.getMessage().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents label
             && ("menu.multiplayer".equals(label.getKey()) || "selectServer.select".equals(label.getKey()));
-         int edge = !this.active ? 0xFF303941 : focused ? 0xFFD5DBFF : primary ? 0xFF9986FF : 0xFF46535F;
-         int face = !this.active ? 0xFF192026 : primary ? (focused ? 0xFF7259ED : 0xFF5842CE)
-            : focused ? 0xFF344354 : 0xFF222D37;
+         int edge = !this.active ? 0xFF483633 : focused ? 0xFFFFE1B1 : primary ? 0xFFFF9654 : 0xFF584543;
+         int face = !this.active ? 0xFF201c1e : primary ? (focused ? 0xFFcf491a : 0xFFb33818)
+            : focused ? 0xFF53352b : 0xFF302728;
          int x = this.getX(), y = this.getY(), r = x + this.getWidth(), b = y + this.getHeight();
          int opacity = ARGB.white(this.alpha) & 0xFF000000;
          edge = opacity | (edge & 0xFFFFFF);
@@ -135,7 +135,7 @@ patch(buttonPath, [
       }
       graphics.blitSprite(`]
 ]);
-console.log("Applied Stellar Bloom menus and shared button theme");
+console.log("Applied DragonFist menus and shared button theme");
 
 // Keep the icon, hover artwork and hit tests in the same coordinate system.
 const rows = fs.readFileSync(listPath, "utf8");

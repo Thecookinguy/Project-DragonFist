@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths: ['scripts/brand-html.js']
   workflow_run:
-    workflows: [Build Project Stellar Bloom 26.2 HTML]
+    workflows: [Build Project DragonFist 26.2 HTML]
     types: [completed]
   workflow_dispatch:
     inputs:

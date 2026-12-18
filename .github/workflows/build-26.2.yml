@@ -1,4 +1,4 @@
-name: Build Project Stellar Bloom 26.2 HTML
+name: Build Project DragonFist 26.2 HTML
 
 on:
   push:
@@ -40,10 +40,10 @@ jobs:
       - name: Install packaging dependency
         working-directory: source
         run: npm ci
-      - name: Add original Stellar Bloom landscape
+      - name: Add original DragonFist landscape
         run: |
-          cp assets/stellar-mark.png source/game/src/main/resources/assets/minecraft/textures/gui/title/stellar_mark.png
-          cp assets/stellar-landscape.png source/game/src/main/resources/assets/minecraft/textures/gui/title/stellar_landscape.png
+          cp assets/dragon-mark.png source/game/src/main/resources/assets/minecraft/textures/gui/title/dragon_mark.png
+          cp assets/dragon-landscape.png source/game/src/main/resources/assets/minecraft/textures/gui/title/dragon_landscape.png
       - name: Fix optional music packaging check
         run: git -C source apply ../patches/optional-music.patch
       - name: Add featured server support
@@ -56,9 +56,9 @@ jobs:
         run: node scripts/patch-unlimited-fps.js source/game/src/main/java/net/minecraft/client/Options.java source/platform-teavm/src/main/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java source/platform-teavm/src/main/java/net/minecraft/client/FramerateLimiter.java
       - name: Apply lightweight web graphics defaults
         run: node scripts/patch-fast-graphics.js source/game/src/main/java/net/minecraft/client/GraphicsPreset.java
-      - name: Style the Stellar Bloom title screen
+      - name: Style the DragonFist title screen
         run: node scripts/patch-stellar-title.js source/game/src/main/java/net/minecraft/client/gui/screens/TitleScreen.java
-      - name: Build Stellar Bloom menus
+      - name: Build DragonFist menus
         run: node scripts/patch-stellar-menus.js source/game/src/main/java/net/minecraft/client/gui/screens/TitleScreen.java source/game/src/main/java/net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen.java source/game/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java source/game/src/main/java/net/minecraft/client/gui/components/AbstractButton.java
       - name: Cache WebGL texture state between model draws
         run: node scripts/patch-webgl-texture-state.js source/platform-teavm/src/main/java/net/lax1dude/eaglercraft/v1_8/internal/webgl2/WebGL2Texture.java source/platform-teavm/src/main/java/net/lax1dude/eaglercraft/v1_8/internal/webgl2/WebGL2CommandEncoder.java
