@@ -61,7 +61,12 @@ replaceOnce('</body>', `
   #stellar-quality small { display:block;margin-top:6px;color:#d7c8c0; }
   #stellar-quality :is(button,summary,select):is(:hover,:focus-visible) { border-color:#ff9654;background:#53352b; }
   #stellar-quality summary::-webkit-details-marker { display:none; }
-  #stellar-quality .panel { margin-top:5px;padding:10px;border-radius:8px;background:#1e1919fa;border:1px solid #584543;box-shadow:0 4px 20px #0009; }
+  #stellar-quality .panel { margin-top:5px;padding:12px;border-radius:8px;background:#1e1919fa;border:1px solid #584543;box-shadow:0 4px 20px #0009;max-height:calc(100dvh - 68px);overflow:auto; }
+  #stellar-quality label {display:block;color:#ffd1a0;font-weight:600;}
+  #stellar-quality label + select {width:100%;}
+  #stellar-quality select + label {margin-top:12px;}
+  #stellar-quality #dragon-apply {width:100%;background:#a94112;color:white;border-color:#ff9654;}
+  #stellar-quality #dragon-apply:disabled {display:none;}
   #stellar-quality select { display:block;margin-top:6px;min-width:150px;padding:5px;color:#fff;background:#302728;border:1px solid #584543;border-radius:5px; }
   #dragon-stats {position:fixed;left:4px;top:26px;pointer-events:none;z-index:2147483646;background:#141216ed;color:#ffe1b1;padding:4px 6px;font:11px/1.35 monospace;border-left:2px solid #ff863a;white-space:pre;}
   .panel #dragon-stats {position:static;display:block;margin-top:6px;}
@@ -70,7 +75,15 @@ replaceOnce('</body>', `
 <output id="dragon-stats" hidden aria-live="off"></output>
 <details id="stellar-quality">
   <summary>Display</summary>
-  <div class="panel"><label for="stellar-quality-select">Resolution</label>
+  <div class="panel">
+    <label for="dragon-profile">Render / simulation chunks</label>
+    <select id="dragon-profile">
+      <option value="">In-game settings</option>
+      <option value="lite">Dragon Lite · 2 / 2</option>
+      <option value="balanced">Dragon Balanced · 6 / 4</option>
+      <option value="extreme">Dragon Extreme · 8 / 6</option>
+    </select>
+    <label for="stellar-quality-select">Resolution</label>
     <select id="stellar-quality-select">
       <option value="auto">Auto</option>
       <option value="ultralite">Performance · 640×360</option>
@@ -79,7 +92,8 @@ replaceOnce('</body>', `
       <option value="fullresolution">Native resolution</option>
     </select>
     <small>Changing this reloads the game.</small>
-    <small>Alt+H · Toggle minimal HUD in game</small>
+    <button type="button" id="dragon-apply" disabled>Apply and reload</button>
+    <small>Alt+H · Minimal HUD</small>
     <button type="button" id="dragon-meter" aria-pressed="false">Show terrain stats</button>
     <button type="button" id="stellar-hide-overlay">Hide panel · Ctrl+Shift+H to restore</button>
   </div>
@@ -153,8 +167,20 @@ replaceOnce('</body>', `
     if (stats.hidden) clearInterval(timer);
     else { updateStats(); timer = setInterval(updateStats, 1000); }
   });
+  var profile = document.getElementById("dragon-profile");
+  var apply = document.getElementById("dragon-apply");
+  var active = params.get("profile");
+  if (["lite","balanced","extreme"].indexOf(active) < 0) active = "";
+  profile.value = active;
   select.value = mode;
-  select.addEventListener("change", function () {
+  function checkChanges() {
+    apply.disabled = profile.value === active && select.value === mode;
+  }
+  select.addEventListener("change", checkChanges);
+  profile.addEventListener("change", checkChanges);
+  apply.addEventListener("click", function () {
+    if (profile.value) params.set("profile", profile.value);
+    else params.delete("profile");
     var next = select.value;
     try { localStorage.setItem(key, next); } catch (e) {}
     modes.forEach(function (name) { params.delete(name); });
