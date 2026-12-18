@@ -64,7 +64,9 @@ replaceOnce('</body>', `
   #stellar-quality .panel { margin-top:5px;padding:12px;border-radius:8px;background:#1e1919fa;border:1px solid #584543;box-shadow:0 4px 20px #0009;max-height:calc(100dvh - 68px);overflow:auto; }
   #stellar-quality label {display:block;color:#ffd1a0;font-weight:600;}
   #stellar-quality label + select {width:100%;}
-  #stellar-quality select + label {margin-top:12px;}
+  #stellar-quality small[hidden] {display:none;}
+  #stellar-quality .panel {width:min(224px,calc(100vw - 42px));}
+  #stellar-quality :is(select,small) + label {margin-top:12px;}
   #stellar-quality #dragon-apply {width:100%;background:#a94112;color:white;border-color:#ff9654;}
   #stellar-quality #dragon-apply:disabled {display:none;}
   #stellar-quality select { display:block;margin-top:6px;min-width:150px;padding:5px;color:#fff;background:#302728;border:1px solid #584543;border-radius:5px; }
@@ -89,23 +91,32 @@ replaceOnce('</body>', `
       <option value="ultralite">Performance · 640×360</option>
       <option value="lite">Clear · 960×540</option>
       <option value="balanced">Balanced · 1280×720</option>
+      <option value="hd1080">Full HD · 1920×1080</option>
       <option value="fullresolution">Native resolution</option>
     </select>
-    <small>Changing this reloads the game.</small>
+    <small id="quality-warning" role="status" hidden>Higher resolutions can lower FPS or cause a crash.</small>
+    <label for="pack-mode">Models and textures</label>
+    <select id="pack-mode">
+      <option value="">Auto · Fast on Lite</option>
+      <option value="fast">Fast</option>
+      <option value="full">Full detail</option>
+    </select>
+    <small id="pack-info"></small>
     <button type="button" id="dragon-apply" disabled>Apply and reload</button>
     <small>Alt+H · Minimal HUD</small>
     <button type="button" id="dragon-meter" aria-pressed="false">Show terrain stats</button>
-    <button type="button" id="stellar-hide-overlay">Hide panel · Ctrl+Shift+H to restore</button>
+    <button type="button" id="stellar-hide-overlay">Hide panel · Ctrl+Shift+H</button>
   </div>
 </details>
 <script>
 (function () {
   var key = "dragonFistQuality";
-  var modes = ["ultralite", "lite", "balanced", "fullresolution"];
+  var modes = ["ultralite", "lite", "balanced", "hd1080", "fullresolution"];
   var params = new URLSearchParams(location.search);
   var mode = modes.find(function (name) { return params.has(name); }) || "auto";
   try {
-    if (mode === "auto") {
+    if (mode === "auto" && params.has("auto")) localStorage.setItem(key, "auto");
+    if (mode === "auto" && !params.has("auto")) {
       var saved = localStorage.getItem(key);
       if (modes.indexOf(saved) >= 0) {
         params.set(saved, "1");
@@ -171,16 +182,30 @@ replaceOnce('</body>', `
   var apply = document.getElementById("dragon-apply");
   var active = params.get("profile");
   if (["lite","balanced","extreme"].indexOf(active) < 0) active = "";
+  var packs = document.getElementById("pack-mode");
+  var packMode = params.get("packmode");
+  if (packMode !== "fast" && packMode !== "full") packMode = "";
+  packs.value = packMode;
   profile.value = active;
   select.value = mode;
   function checkChanges() {
-    apply.disabled = profile.value === active && select.value === mode;
+    var fast = packs.value === "fast" || (!packs.value && profile.value === "lite");
+    document.getElementById("pack-info").textContent = fast
+      ? "Fewer distant item copies. No blending between texture frames."
+      : "Original item stacks and texture animations.";
+    document.getElementById("quality-warning").hidden = ["balanced","hd1080","fullresolution"].indexOf(select.value) < 0;
+    apply.disabled = profile.value === active && select.value === mode && packs.value === packMode;
   }
+  checkChanges();
+  packs.addEventListener("change", checkChanges);
   select.addEventListener("change", checkChanges);
   profile.addEventListener("change", checkChanges);
   apply.addEventListener("click", function () {
     if (profile.value) params.set("profile", profile.value);
     else params.delete("profile");
+    if (packs.value) params.set("packmode", packs.value);
+    else params.delete("packmode");
+    params.delete("auto");
     var next = select.value;
     try { localStorage.setItem(key, next); } catch (e) {}
     modes.forEach(function (name) { params.delete(name); });

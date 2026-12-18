@@ -61,8 +61,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Test streaming loader
-        run: node --test tests/stream.test.js
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Test display, atlas batching and streaming loader
+        run: node --test tests/*.test.js
       - name: Prepare website
         run: |
           mkdir site

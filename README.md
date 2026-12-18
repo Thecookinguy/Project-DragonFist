@@ -20,6 +20,29 @@ before joining a server, or bookmark a profile below.
 Choose In-game settings for manual control. A profile sets both distances each
 time it loads. Multiplayer servers control simulation and how much terrain they send.
 
+## Models, textures and display
+
+Open **Display** before joining a server. Pick a resolution and model detail,
+then choose **Apply and reload**. The browser remembers resolution separately
+for each project. Bookmark the URL to keep your distance and detail choices.
+
+- **Auto** uses Fast with the Lite profile and Full detail otherwise.
+- **Fast** skips interpolation between animated texture frames. It draws at most
+  two copies of dropped stacks beyond 12 blocks and one beyond 24. Inventory
+  counts, held items, other entities and the original texture pixels stay intact.
+- **Full detail** keeps the pack's animation blending and normal stack visuals.
+  Both modes reuse baked geometry and cache single-model ground bounds.
+
+Static atlas uploads use batches of at most 128 sprites with a 4 MiB target
+for temporary RGBA texture data including mip levels. A larger sprite gets its
+own batch. This excludes the atlas itself, source images and browser overhead.
+Large packs can still exhaust memory.
+
+All devices can choose Auto, 360p, 540p, 720p, 1080p or Native. Presets fit
+within the selected dimensions and never upscale past native. Higher settings
+can reduce FPS or cause a crash. [Launch at Auto](https://thecookinguy.github.io/Project-DragonFist/?auto=1)
+to bypass a saved resolution. Ctrl+Shift+H restores the hidden panel.
+
 ## Rendering
 
 DragonFist retains the adaptive terrain worker pool, two-chunk web FAST preset,
@@ -55,7 +78,7 @@ worker pool. The values can stay unchanged when idle. P95 shows the 95th
 percentile frame duration in milliseconds when available. Smaller is smoother.
 The overlay is off by default and stops polling when switched off.
 
-Run the loader checks with Node 24 using `node --test tests/stream.test.js`.
+Run the checks with Node 24 and Java 25 using `node --test tests/*.test.js`.
 
 ## Deploy without GitHub
 
