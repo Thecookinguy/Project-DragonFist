@@ -90,3 +90,14 @@ without adding a gzip Content-Encoding header for the inner compression.
 The browser decompresses that layer. No repository integration or build command
 is required. Users still need network access to the game server.
 A different hostname uses separate browser storage.
+
+### Frame rendering and settings
+
+The browser renderer skips empty terrain passes and reuses section visibility
+for consecutive entities in the same section during a frame. These changes
+leave display resolution, pack detail, and draw distances under player control.
+
+During input handling, the game backs up settings immediately and writes the
+last snapshot to the mounted browser filesystem after input dispatch finishes.
+Run `node --test tests/*.test.js` with Node 24 and Java 25 to check save
+coalescing, retry behavior, display choices, atlas batches, and asset loading.
