@@ -1,16 +1,14 @@
 # Project DragonFist
 
-[Play DragonFist 26.2](https://thecookinguy.github.io/Project-DragonFist/)
+A 26.2 browser client based on [Stellar Bloom](https://github.com/Thecookinguy/project-stellar-bloom/tree/ff5dfeb).
 
-An independent browser build based on [Stellar Bloom](https://github.com/Thecookinguy/project-stellar-bloom/tree/ff5dfeb).
-Choose Multiplayer for UnlimitedSMP via Relay or WSS.
-Alt+H toggles the minimal HUD. Ctrl+Shift+H restores a hidden display panel.
+[Play DragonFist](https://thecookinguy.github.io/Project-DragonFist/) · [Standalone HTML](https://thecookinguy.github.io/Project-DragonFist/DragonFist-26.2.html) · [Static hosting ZIP](https://thecookinguy.github.io/Project-DragonFist/DragonFist-AWS.zip)
 
-## Automatic profiles
+## Display
 
-Open **Display** before joining. Auto chooses a profile at launch using approximate
-browser memory and logical processor count. These hints stay on the device.
-The summary shows render and simulation distances in chunks, resolution and pack detail.
+Open **Display** before joining a world. **Auto** picks a profile locally from
+the memory and processor count reported by the browser. On a 4 GB Chromebook,
+start with **Ultra Lite** if movement stutters.
 
 | Profile | Render | Simulation | Resolution limit | Pack detail |
 | --- | ---: | ---: | --- | --- |
@@ -23,82 +21,57 @@ Auto uses Ultra Lite at 2 GiB or below, or with up to four logical processors
 and up to 4 GiB or unknown memory. It uses Lite for other devices with up to
 4 GiB, up to six logical processors or unknown processor count. Performance
 requires at least 12 logical processors and 8 GiB reported memory. Remaining
-devices use Balanced. These are starting points. Browser limits, graphics hardware
-and server conditions affect performance.
+devices use Balanced.
 
-Override the profile, resolution or pack detail independently and choose
-**Apply and reload**. Each project saves its own choices when storage is available.
-Explicit URL choices take priority. The legacy profile=lite link keeps its 2/2
-distances. Choose **In-game distances** to leave distance control to the game.
-Servers control multiplayer simulation and how many chunks they send.
-**Reset to Auto** followed by **Apply and reload** clears overrides.
+Change the profile, resolution or pack detail independently, then select
+**Apply and reload**. URL settings override saved choices. **In-game distances**
+leaves distance controls to the game. Multiplayer servers can limit both
+simulation distance and the chunks they send.
 
-## Models, textures and display
+- **Alt+H** toggles the minimal HUD.
+- **Ctrl+Shift+H** restores the Display panel.
+- [Launch at Auto](https://thecookinguy.github.io/Project-DragonFist/?auto=1) bypasses the saved resolution if the client fails to start.
+- **Reset to Auto** followed by **Apply and reload** clears saved overrides.
 
-- **Fast** skips interpolation between animated texture frames. It draws at most
-  two copies of dropped stacks beyond 12 blocks and one beyond 24. Inventory
-  counts, held items, other entities and the original texture pixels stay intact.
-- **Full detail** keeps the pack's animation blending and normal stack visuals.
-  Both modes reuse baked geometry and cache single-model ground bounds.
+## Resource packs
 
-Static atlas uploads use batches of at most 128 sprites with a 4 MiB target
-for temporary RGBA texture data including mip levels. A larger sprite gets its
-own batch. This excludes the atlas itself, source images and browser overhead.
-Large packs can still exhaust memory.
+In the preview, **Options → Video Settings → Quality → Custom 3D Models & Textures**
+switches local pack visuals on or off. Leaving Video Settings reloads the resources.
+Sounds, translations and pack selections stay in place. Built-in and server packs
+are unaffected.
 
-All devices can choose Auto, 360p, 540p, 720p, 900p, 1080p or Native. Presets fit
-within the selected dimensions and never upscale past native. Higher settings
-can reduce FPS or cause a crash. [Launch at Auto](https://thecookinguy.github.io/Project-DragonFist/?auto=1)
-to bypass a saved resolution. Ctrl+Shift+H restores the hidden panel.
+**Fast** skips animation interpolation and limits dropped stack copies to two
+beyond 12 blocks and one beyond 24. **Full** keeps interpolated animations and
+normal stack visuals. Both modes keep the original texture resolution.
+
+## Multiplayer
+
+Choose **UnlimitedSMP (WSS)** for a direct connection to
+`wss://dol8uzq3t49zd.cloudfront.net/` or **UnlimitedSMP (Relay)** for
+`Unlimitedsmp.dedyn.io` through the configured relay.
 
 ## Rendering
 
-DragonFist retains the adaptive terrain worker pool, two-chunk web FAST preset,
-texture binding cache and uncapped foreground rendering. Its WebGL path reuses
-full vertex buffer slices across consecutive draws in a batch and skips duplicate
-scissor state within a render pass. It preserves order and per-section uniforms.
-The static dragon landscape is a 1280 by 720 menu texture, independent of gameplay resolution.
+DragonFist uses separate world and resource pack database names. Existing saves are not migrated. Sites on the same GitHub Pages origin share browser storage.
 
-Incari 26.3 inspired the focus on batching and browser caching. Its binaries,
-game assets and code are not included. This build targets 26.2. No FPS target
-has been verified on a Chromebook.
+Incari 26.3 inspired the batching and caching work. DragonFist includes no Incari code, binaries or assets.
 
-## Build
+The foreground frame rate is uncapped. **Display → Show terrain stats** shows
+the latest worker sample. P95 is the 95th percentile frame time in milliseconds.
+Idle workers can leave the last sample on screen.
 
-The build workflow checks out [the pinned workspace](https://github.com/kingjoeishere/Eaglercraft-26.2-Workspace/tree/f73bff91f0f0840bc958c09ab536dbba1e146b2e),
-applies the scripts and builds standalone HTML on a 16 GB Linux runner.
-The Pages workflow applies the browser shell and generates SHA256SUMS.
-The published page requests separate world and resource pack database names.
-No existing saves are migrated. GitHub Pages sites under one account still
-share a browser origin, so use a separate browser profile for full isolation.
+Static atlas uploads batch up to 128 sprites with a 4 MiB scratch texture
+target. A larger sprite gets its own batch. Large packs may still exhaust memory.
 
-## Hosted loader
+## Build and host
 
-[Standalone HTML](https://thecookinguy.github.io/Project-DragonFist/DragonFist-26.2.html)
-is also available. Save that file for a single-file copy. The main site streams
-three gzip-compressed Wasm modules through the browser's native decompressor
-and uses separate asset and sound packs. Every component has a content-derived
-URL so unchanged files can be reused from the HTTP cache across updates.
-Network use depends on browser caching. This changes startup, not the FPS cap.
+The [build workflow](.github/workflows/build-26.2.yml) patches the
+[pinned 26.2 workspace](https://github.com/kingjoeishere/Eaglercraft-26.2-Workspace/tree/f73bff91f0f0840bc958c09ab536dbba1e146b2e)
+and builds standalone HTML on a 16 GB Linux runner. Run the script tests with
+Node 24 and Java 25 using `node --test tests/*.test.js`.
 
-Display → Show terrain stats displays the last sample published by the terrain
-worker pool. The values can stay unchanged when idle. P95 shows the 95th
-percentile frame duration in milliseconds when available. Smaller is smoother.
-The overlay is off by default and stops polling when switched off.
-
-Run the checks with Node 24 and Java 25 using `node --test tests/*.test.js`.
-
-## Deploy without GitHub
-
-Download [DragonFist-AWS.zip](https://thecookinguy.github.io/Project-DragonFist/DragonFist-AWS.zip)
-or share that ZIP directly. Use [AWS Amplify manual deployment](https://docs.aws.amazon.com/amplify/latest/userguide/manual-deploys.html)
-with a prebuilt static app. The ZIP root has index.html and data/. Keep both
-together. Use the HTTPS site URL, and serve .gz.bin files as binary bytes
-without adding a gzip Content-Encoding header for the inner compression.
-The browser decompresses that layer. No repository integration or build command
-is required. Users still need network access to the game server.
-A different hostname uses separate browser storage.
-
-### Custom 3D Models & Textures
-
-Open Options → Video Settings → Quality. The switch starts on. Switch it off and leave Video Settings to reload default visuals without removing your local packs. Local sounds and translations remain active. Built-in and server packs are unchanged. Turn it back on to restore your selected pack visuals. Fast and Full detail remain independent.
+For static hosting, extract the ZIP with `index.html` and `data/` together at
+the site root. Serve over HTTPS. The loader decompresses `.gz.bin` files itself,
+so serve them as binary files without an extra gzip Content-Encoding header.
+The [Pages workflow](.github/workflows/deploy-pages.yml) generates the hosted
+files and SHA256SUMS.
