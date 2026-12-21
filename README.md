@@ -98,3 +98,7 @@ without adding a gzip Content-Encoding header for the inner compression.
 The browser decompresses that layer. No repository integration or build command
 is required. Users still need network access to the game server.
 A different hostname uses separate browser storage.
+
+### Custom 3D Models & Textures
+
+Open Options → Video Settings → Quality. The switch starts on. Switch it off and leave Video Settings to reload default visuals without removing your local packs. Local sounds and translations remain active. Built-in and server packs are unchanged. Turn it back on to restore your selected pack visuals. Fast and Full detail remain independent.
